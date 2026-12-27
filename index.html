@@ -10,9 +10,10 @@ document.write('<scr' + 'ipt src="' + tgUrl + '"></scr' + 'ipt>');
 </script>
 <style>
 body{font-family:sans-serif;background:#18181b;color:#fff;margin:0;padding:16px}
-.head{text-align:center;margin-bottom:14px}
+.head{text-align:center;margin-bottom:12px}
 .head h1{margin:0;font-size:22px}
 .head p{color:#a1a1aa;font-size:13px;margin:4px 0 0}
+.search{width:100%;box-sizing:border-box;padding:10px 14px;border-radius:12px;border:1px solid #3f3f46;background:#27272a;color:#fff;font-size:14px;margin-bottom:12px;outline:none}
 .tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:16px;padding-bottom:6px}
 .tab{background:#27272a;color:#a1a1aa;border:none;border-radius:20px;padding:8px 14px;font-size:13px;font-weight:600;white-space:nowrap}
 .tab.active{background:#3b82f6;color:#fff}
@@ -36,8 +37,10 @@ body{font-family:sans-serif;background:#18181b;color:#fff;margin:0;padding:16px}
 
 <div class="head">
   <h1>🍄 Borovyk Shop</h1>
-  <p>Товари Roblox, Premium, Rivals, Brookhaven та MM2 за ⭐</p>
+  <p>Товари Roblox, Premium та топ-ігор за ⭐</p>
 </div>
+
+<input type="text" id="searchInput" class="search" placeholder="🔍 Пошук товару або гри..." oninput="searchItems()">
 
 <div class="tabs" id="tabs">
   <button class="tab active" onclick="filterCat('all', this)">Усі</button>
@@ -47,6 +50,9 @@ body{font-family:sans-serif;background:#18181b;color:#fff;margin:0;padding:16px}
   <button class="tab" onclick="filterCat('bloxfruits', this)">Blox Fruits</button>
   <button class="tab" onclick="filterCat('adoptme', this)">Adopt Me!</button>
   <button class="tab" onclick="filterCat('mm2', this)">Murder Mystery 2</button>
+  <button class="tab" onclick="filterCat('ps99', this)">Pet Sim 99</button>
+  <button class="tab" onclick="filterCat('bladeball', this)">Blade Ball</button>
+  <button class="tab" onclick="filterCat('ttd', this)">Toilet TD</button>
 </div>
 
 <div class="grid" id="catalog"></div>
@@ -112,86 +118,46 @@ const PRODUCTS = [
   { cat: 'mm2', ico: '🌈', name: 'Chroma Knife', info: 'MM2 (Хрома ніж)', price: 270 },
   { cat: 'mm2', ico: '❄️', name: 'Icebreaker Set', info: 'MM2 (Ніж + Пістолет)', price: 360 },
   { cat: 'mm2', ico: '📻', name: 'Radio Gamepass', info: 'MM2 (Подарунок пропуску)', price: 280 },
-  { cat: 'mm2', ico: '💎', name: 'Elite Gamepass', info: 'MM2 (Подарунок пропуску)', price: 310 }
+  { cat: 'mm2', ico: '💎', name: 'Elite Gamepass', info: 'MM2 (Подарунок пропуску)', price: 310 },
+
+  // === PET SIMULATOR 99 ===
+  { cat: 'ps99', ico: '🐱', name: 'Huge Happy Computer', info: 'Pet Sim 99 (Трейд)', price: 240 },
+  { cat: 'ps99', ico: '🦖', name: 'Huge Hell Rock', info: 'Pet Sim 99 (Трейд)', price: 260 },
+  { cat: 'ps99', ico: '💎', name: '10M Diamonds (Gems)', info: 'Pet Sim 99 (Кристали)', price: 120 },
+  { cat: 'ps99', ico: '🧲', name: 'Super Drops Pass', info: 'Pet Sim 99 (Gamepass)', price: 490 },
+  { cat: 'ps99', ico: '🍀', name: 'Ultra Lucky Pass', info: 'Pet Sim 99 (Gamepass)', price: 310 },
+
+  // === BLADE BALL ===
+  { cat: 'bladeball', ico: '⚔️', name: 'Limited Sword', info: 'Blade Ball (Трейд меча)', price: 210 },
+  { cat: 'bladeball', ico: '💥', name: 'Unique Explosion', info: 'Blade Ball (Ефект вибуху)', price: 170 },
+  { cat: 'bladeball', ico: '🌀', name: '500 Tokens', info: 'Blade Ball (Токени)', price: 190 },
+  { cat: 'bladeball', ico: '👑', name: 'VIP Gamepass', info: 'Blade Ball (Подарунок)', price: 250 },
+  { cat: 'bladeball', ico: '🎡', name: '10x Wheel Spins', info: 'Blade Ball (Обертання)', price: 140 },
+
+  // === TOILET TOWER DEFENSE ===
+  { cat: 'ttd', ico: '📺', name: 'Upgraded Titan Cinemaman', info: 'Toilet TD (Mythic)', price: 230 },
+  { cat: 'ttd', ico: '🕰️', name: 'Chief Clockman', info: 'Toilet TD (Godly)', price: 460 },
+  { cat: 'ttd', ico: '🎥', name: 'Hyper UTS', info: 'Toilet TD (Godly)', price: 410 },
+  { cat: 'ttd', ico: '💎', name: '5,000 Gems', info: 'Toilet TD (Кристали)', price: 160 },
+  { cat: 'ttd', ico: '🍀', name: '2x Luck Gamepass', info: 'Toilet TD (Подарунок)', price: 270 }
 ];
 
 const SERVER_URL = "https://" + "borovyk-shop" + ".onrender.com";
 let selectedItem = null;
+let currentCat = 'all';
 
 window.onload = function() {
   if (window.Telegram && window.Telegram.WebApp) {
     window.Telegram.WebApp.expand();
   }
-  renderProducts('all');
+  renderProducts();
 };
 
-function renderProducts(cat) {
+function renderProducts() {
   const grid = document.getElementById('catalog');
+  const query = document.getElementById('searchInput').value.toLowerCase().trim();
   grid.innerHTML = '';
-  const list = cat === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.cat === cat);
-  list.forEach(p => {
-    grid.innerHTML += `
-      <div class="card">
-        <div class="ico">${p.ico}</div>
-        <div class="name">${p.name}</div>
-        <div class="info">${p.info}</div>
-        <button class="btn" onclick="openOrder('${p.name}', ${p.price})">Купити за ${p.price} ⭐</button>
-      </div>`;
-  });
-}
 
-function filterCat(cat, btn) {
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  btn.classList.add('active');
-  renderProducts(cat);
-}
-
-function openOrder(name, price) {
-  selectedItem = { name, price };
-  document.getElementById('mTitle').innerText = name;
-  document.getElementById('mPrice').innerText = `Вартість: ${price} ⭐. Введіть ваш нік у Roblox:`;
-  document.getElementById('confirmBtn').innerText = `Оплатити ${price} ⭐`;
-  document.getElementById('nickModal').style.display = 'flex';
-}
-
-function closeModal() {
-  document.getElementById('nickModal').style.display = 'none';
-}
-
-async function startPay() {
-  const nick = document.getElementById('robloxNick').value.trim();
-  if (!nick) {
-    alert("Будь ласка, введіть ваш нік у Roblox!");
-    return;
-  }
-  const btn = document.getElementById('confirmBtn');
-  btn.innerText = "Зачекайте...";
-  btn.disabled = true;
-
-  try {
-    const res = await fetch(SERVER_URL + "/create-invoice", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title: selectedItem.name, price: selectedItem.price, nick: nick })
-    });
-    const data = await res.json();
-    if (data.url && window.Telegram && window.Telegram.WebApp) {
-      closeModal();
-      window.Telegram.WebApp.openInvoice(data.url, function(status) {
-        if (status === "paid") {
-          window.Telegram.WebApp.showAlert("✅ Оплата пройшла! Ваше замовлення вже передано адміну.");
-        }
-      });
-    } else {
-      alert("Помилка створення рахунку.");
-    }
-  } catch (e) {
-    alert("Сервер прокидається (зачекайте 25 сек) і спробуйте ще раз!");
-  } finally {
-    btn.innerText = `Оплатити ${selectedItem.price} ⭐`;
-    btn.disabled = false;
-  }
-}
-</script>
-</body>
-</html>
+  const list = PRODUCTS.filter(p => {
+    const matchCat = currentCat === 'all' || p.cat === currentCat;
+    const matchSearch = p.name.toLowerCase().includes(query) || p.info.toLowerCase().includes(query);
