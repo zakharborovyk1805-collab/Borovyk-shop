@@ -5,159 +5,73 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Borovyk Shop</title>
 <script>
-var tgUrl = "https://" + "telegram.org" + "/js/telegram-web-app.js";
-document.write('<scr' + 'ipt src="' + tgUrl + '"></scr' + 'ipt>');
+var u="https://"+"telegram.org"+"/js/telegram-web-app.js";document.write('<scr'+'ipt src="'+u+'"></scr'+'ipt>');
 </script>
 <style>
 body{font-family:sans-serif;background:#18181b;color:#fff;margin:0;padding:16px}
-.head{text-align:center;margin-bottom:12px}
-.head h1{margin:0;font-size:22px}
-.head p{color:#a1a1aa;font-size:13px;margin:4px 0 0}
+.head{text-align:center;margin-bottom:12px}.head h1{margin:0;font-size:22px}.head p{color:#a1a1aa;font-size:13px;margin:4px 0 0}
 .search{width:100%;box-sizing:border-box;padding:10px 14px;border-radius:12px;border:1px solid #3f3f46;background:#27272a;color:#fff;font-size:14px;margin-bottom:12px;outline:none}
 .tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:16px;padding-bottom:6px}
-.tab{background:#27272a;color:#a1a1aa;border:none;border-radius:20px;padding:8px 14px;font-size:13px;font-weight:600;white-space:nowrap}
+.tab{background:#27272a;color:#a1a1aa;border-radius:20px;padding:8px 14px;font-size:13px;font-weight:600;white-space:nowrap}
 .tab.active{background:#3b82f6;color:#fff}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .card{background:#27272a;border-radius:14px;padding:12px;text-align:center;display:flex;flex-direction:column}
-.ico{font-size:42px;margin-bottom:6px}
-.name{font-weight:700;font-size:15px}
-.info{font-size:12px;color:#a1a1aa;margin:4px 0 12px}
-.btn{background:#3b82f6;color:#fff;border:none;border-radius:10px;padding:10px;font-weight:700;font-size:13px;margin-top:auto}
+.ico{font-size:40px;margin-bottom:6px}.name{font-weight:700;font-size:14px}.info{font-size:12px;color:#a1a1aa;margin:4px 0 12px}
+.btn{background:#3b82f6;color:#fff;border-radius:10px;padding:10px;font-weight:700;font-size:13px;margin-top:auto}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);align-items:center;justify-content:center;padding:16px;z-index:10}
-.modal-box{background:#27272a;border-radius:16px;padding:20px;width:100%;max-width:340px;text-align:center}
-.modal-box h3{margin:0 0 8px;font-size:18px}
-.modal-box p{color:#a1a1aa;font-size:13px;margin:0 0 14px}
-.inp{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #3f3f46;background:#18181b;color:#fff;font-size:15px;margin-bottom:12px;outline:none}
-.modal-btns{display:flex;gap:8px}
-.btn-cancel{background:#3f3f46;color:#fff;border:none;border-radius:10px;padding:10px;font-weight:600;flex:1}
-.btn-pay{background:#3b82f6;color:#fff;border:none;border-radius:10px;padding:10px;font-weight:700;flex:2}
+.mbox{background:#27272a;border-radius:16px;padding:20px;width:100%;max-width:340px;text-align:center}
+.inp{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #3f3f46;background:#18181b;color:#fff;font-size:15px;margin:12px 0;outline:none}
+.mbtns{display:flex;gap:8px}.bc{background:#3f3f46;color:#fff;border-radius:10px;padding:10px;font-weight:600;flex:1}.bp{background:#3b82f6;color:#fff;border-radius:10px;padding:10px;font-weight:700;flex:2}
 </style>
 </head>
 <body>
-
-<div class="head">
-  <h1>🍄 Borovyk Shop</h1>
-  <p>Товари Roblox, Premium та топ-ігор за ⭐</p>
+<div class="head"><h1>🍄 Borovyk Shop</h1><p>Товари Roblox, Premium та топ-ігор за ⭐</p></div>
+<input type="text" id="q" class="search" placeholder="🔍 Пошук товару або гри..." oninput="draw()">
+<div class="tabs">
+<div class="tab active" onclick="cat('all',this)">Усі</div>
+<div class="tab" onclick="cat('robux',this)">Robux & Premium</div>
+<div class="tab" onclick="cat('rivals',this)">Rivals Бандли</div>
+<div class="tab" onclick="cat('brook',this)">Brookhaven RP</div>
+<div class="tab" onclick="cat('bf',this)">Blox Fruits</div>
+<div class="tab" onclick="cat('am',this)">Adopt Me!</div>
+<div class="tab" onclick="cat('mm2',this)">Murder Mystery 2</div>
+<div class="tab" onclick="cat('ps99',this)">Pet Sim 99</div>
+<div class="tab" onclick="cat('bb',this)">Blade Ball</div>
+<div class="tab" onclick="cat('ttd',this)">Toilet TD</div>
 </div>
-
-<input type="text" id="searchInput" class="search" placeholder="🔍 Пошук товару або гри..." oninput="searchItems()">
-
-<div class="tabs" id="tabs">
-  <button class="tab active" onclick="filterCat('all', this)">Усі</button>
-  <button class="tab" onclick="filterCat('robux', this)">Robux & Premium</button>
-  <button class="tab" onclick="filterCat('rivals', this)">Rivals Бандли</button>
-  <button class="tab" onclick="filterCat('brookhaven', this)">Brookhaven RP</button>
-  <button class="tab" onclick="filterCat('bloxfruits', this)">Blox Fruits</button>
-  <button class="tab" onclick="filterCat('adoptme', this)">Adopt Me!</button>
-  <button class="tab" onclick="filterCat('mm2', this)">Murder Mystery 2</button>
-  <button class="tab" onclick="filterCat('ps99', this)">Pet Sim 99</button>
-  <button class="tab" onclick="filterCat('bladeball', this)">Blade Ball</button>
-  <button class="tab" onclick="filterCat('ttd', this)">Toilet TD</button>
-</div>
-
-<div class="grid" id="catalog"></div>
-
-<div class="modal" id="nickModal">
-  <div class="modal-box">
-    <h3 id="mTitle">Оформлення</h3>
-    <p id="mPrice">Введіть ваш точний нік у Roblox:</p>
-    <input type="text" id="robloxNick" class="inp" placeholder="Наприклад: ProGamer2026">
-    <div class="modal-btns">
-      <button class="btn-cancel" onclick="closeModal()">Скасувати</button>
-      <button class="btn-pay" id="confirmBtn" onclick="startPay()">Оплатити ⭐</button>
-    </div>
-  </div>
-</div>
-
+<div class="grid" id="g"></div>
+<div class="modal" id="m"><div class="mbox"><h3 id="mt" style="margin:0 0 6px"></h3><p id="mp" style="color:#a1a1aa;font-size:13px;margin:0"></p><input type="text" id="nk" class="inp" placeholder="Нік у Roblox"><div class="mbtns"><div class="bc" onclick="cm()">Скасувати</div><div class="bp" id="cb" onclick="pay()">Оплатити ⭐</div></div></div></div>
 <script>
-const PRODUCTS = [
-  // === ROBUX ТА ПІДПИСКИ PREMIUM / PLUS ===
-  { cat: 'robux', ico: '👑', name: 'Roblox Premium 450', info: '450 Robux/міс + бонуси', price: 320 },
-  { cat: 'robux', ico: '💎', name: 'Roblox Premium 1000', info: '1000 Robux/міс + бонуси', price: 620 },
-  { cat: 'robux', ico: '🏆', name: 'Roblox Premium 2200', info: '2200 Robux/міс + бонуси', price: 1200 },
-  { cat: 'robux', ico: '➕', name: 'Roblox Plus (Roblox+)', info: 'Розширені функції', price: 190 },
-  { cat: 'robux', ico: '🪙', name: '100 Robux', info: 'Швидке поповнення', price: 75 },
-  { cat: 'robux', ico: '💵', name: '400 Robux', info: 'Вигідний пак', price: 280 },
-  { cat: 'robux', ico: '💰', name: '800 Robux', info: 'Максимальний запас', price: 540 },
-
-  // === RIVALS БАНДЛИ ===
-  { cat: 'rivals', ico: '🔫', name: 'Classic Bundle', info: 'Roblox Rivals (Подарунок)', price: 220 },
-  { cat: 'rivals', ico: '💣', name: 'Heavy Duty Bundle', info: 'Roblox Rivals (Подарунок)', price: 320 },
-  { cat: 'rivals', ico: '⚡', name: 'Energy Bundle', info: 'Roblox Rivals (Подарунок)', price: 450 },
-  { cat: 'rivals', ico: '👾', name: 'Pixel Bundle', info: 'Roblox Rivals (Подарунок)', price: 290 },
-  { cat: 'rivals', ico: '🛸', name: 'Exogun Bundle', info: 'Roblox Rivals (Подарунок)', price: 350 },
-
-  // === BROOKHAVEN RP ===
-  { cat: 'brookhaven', ico: '👑', name: 'VIP Gamepass', info: 'Brookhaven RP (Елітний статус)', price: 480 },
-  { cat: 'brookhaven', ico: '🏰', name: 'Premium Houses', info: 'Brookhaven RP (Усі вілли)', price: 210 },
-  { cat: 'brookhaven', ico: '🏎️', name: 'Vehicle Pack', info: 'Brookhaven RP (Суперкари)', price: 240 },
-  { cat: 'brookhaven', ico: '💨', name: 'Vehicle Speed', info: 'Brookhaven RP (Макс. швидкість)', price: 140 },
-  { cat: 'brookhaven', ico: '🎵', name: 'Music Unlocked', info: 'Brookhaven RP (Своя музика)', price: 150 },
-  { cat: 'brookhaven', ico: '🔥', name: 'On Demand Fire', info: 'Brookhaven RP (Керування вогнем)', price: 95 },
-  { cat: 'brookhaven', ico: '🎨', name: 'Car Customizer', info: 'Brookhaven RP (Тюнінг авто)', price: 110 },
-  { cat: 'brookhaven', ico: '🐴', name: 'Horse Unlocked', info: 'Brookhaven RP (Усі коні)', price: 115 },
-  { cat: 'brookhaven', ico: '🏠', name: 'Penthouse & Yacht', info: 'Brookhaven RP (Пентхаус і яхта)', price: 260 },
-  { cat: 'brookhaven', ico: '🎭', name: 'Faces Unlocked', info: 'Brookhaven RP (Усі обличчя)', price: 85 },
-
-  // === BLOX FRUITS ===
-  { cat: 'bloxfruits', ico: '🐆', name: 'Leopard Fruit', info: 'Blox Fruits (Трейд)', price: 380 },
-  { cat: 'bloxfruits', ico: '🦊', name: 'Kitsune Fruit', info: 'Blox Fruits (Трейд)', price: 520 },
-  { cat: 'bloxfruits', ico: '🐉', name: 'Dragon Fruit', info: 'Blox Fruits (Трейд)', price: 600 },
-  { cat: 'bloxfruits', ico: '✨', name: '2x Mastery Pass', info: 'Blox Fruits (Gamepass)', price: 290 },
-  { cat: 'bloxfruits', ico: '💰', name: '2x Money Pass', info: 'Blox Fruits (Gamepass)', price: 290 },
-
-  // === ADOPT ME! ===
-  { cat: 'adoptme', ico: '🧪', name: 'Ride-A-Pet Potion', info: 'Adopt Me! (Зілля їзди)', price: 110 },
-  { cat: 'adoptme', ico: '🪽', name: 'Fly-A-Pet Potion', info: 'Adopt Me! (Зілля польоту)', price: 190 },
-  { cat: 'adoptme', ico: '🦄', name: 'Neon Unicorn (FR)', info: 'Adopt Me! (Fly + Ride)', price: 340 },
-  { cat: 'adoptme', ico: '🐢', name: 'Turtle (FR)', info: 'Adopt Me! (Fly + Ride)', price: 420 },
-  { cat: 'adoptme', ico: '🥚', name: '3x Legend Eggs', info: 'Adopt Me! (Набір яєць)', price: 150 },
-
-  // === MURDER MYSTERY 2 ===
-  { cat: 'mm2', ico: '🗡️', name: 'Random Godly', info: 'MM2 (Випадковий Godly)', price: 130 },
-  { cat: 'mm2', ico: '🌈', name: 'Chroma Knife', info: 'MM2 (Хрома ніж)', price: 270 },
-  { cat: 'mm2', ico: '❄️', name: 'Icebreaker Set', info: 'MM2 (Ніж + Пістолет)', price: 360 },
-  { cat: 'mm2', ico: '📻', name: 'Radio Gamepass', info: 'MM2 (Подарунок пропуску)', price: 280 },
-  { cat: 'mm2', ico: '💎', name: 'Elite Gamepass', info: 'MM2 (Подарунок пропуску)', price: 310 },
-
-  // === PET SIMULATOR 99 ===
-  { cat: 'ps99', ico: '🐱', name: 'Huge Happy Computer', info: 'Pet Sim 99 (Трейд)', price: 240 },
-  { cat: 'ps99', ico: '🦖', name: 'Huge Hell Rock', info: 'Pet Sim 99 (Трейд)', price: 260 },
-  { cat: 'ps99', ico: '💎', name: '10M Diamonds (Gems)', info: 'Pet Sim 99 (Кристали)', price: 120 },
-  { cat: 'ps99', ico: '🧲', name: 'Super Drops Pass', info: 'Pet Sim 99 (Gamepass)', price: 490 },
-  { cat: 'ps99', ico: '🍀', name: 'Ultra Lucky Pass', info: 'Pet Sim 99 (Gamepass)', price: 310 },
-
-  // === BLADE BALL ===
-  { cat: 'bladeball', ico: '⚔️', name: 'Limited Sword', info: 'Blade Ball (Трейд меча)', price: 210 },
-  { cat: 'bladeball', ico: '💥', name: 'Unique Explosion', info: 'Blade Ball (Ефект вибуху)', price: 170 },
-  { cat: 'bladeball', ico: '🌀', name: '500 Tokens', info: 'Blade Ball (Токени)', price: 190 },
-  { cat: 'bladeball', ico: '👑', name: 'VIP Gamepass', info: 'Blade Ball (Подарунок)', price: 250 },
-  { cat: 'bladeball', ico: '🎡', name: '10x Wheel Spins', info: 'Blade Ball (Обертання)', price: 140 },
-
-  // === TOILET TOWER DEFENSE ===
-  { cat: 'ttd', ico: '📺', name: 'Upgraded Titan Cinemaman', info: 'Toilet TD (Mythic)', price: 230 },
-  { cat: 'ttd', ico: '🕰️', name: 'Chief Clockman', info: 'Toilet TD (Godly)', price: 460 },
-  { cat: 'ttd', ico: '🎥', name: 'Hyper UTS', info: 'Toilet TD (Godly)', price: 410 },
-  { cat: 'ttd', ico: '💎', name: '5,000 Gems', info: 'Toilet TD (Кристали)', price: 160 },
-  { cat: 'ttd', ico: '🍀', name: '2x Luck Gamepass', info: 'Toilet TD (Подарунок)', price: 270 }
+const P=[
+['robux','👑','Roblox Premium 450','450 Robux/міс',320],['robux','💎','Roblox Premium 1000','1000 Robux/міс',620],['robux','🏆','Roblox Premium 2200','2200 Robux/міс',1200],['robux','➕','Roblox Plus (Roblox+)','Розширені функції',190],['robux','🪙','100 Robux','Швидке поповнення',75],['robux','💵','400 Robux','Вигідний пак',280],['robux','💰','800 Robux','Максимальний запас',540],
+['rivals','🔫','Classic Bundle','Rivals (Подарунок)',220],['rivals','💣','Heavy Duty Bundle','Rivals (Подарунок)',320],['rivals','⚡','Energy Bundle','Rivals (Подарунок)',450],['rivals','👾','Pixel Bundle','Rivals (Подарунок)',290],['rivals','🛸','Exogun Bundle','Rivals (Подарунок)',350],
+['brook','👑','VIP Gamepass','Brookhaven RP',480],['brook','🏰','Premium Houses','Brookhaven RP',210],['brook','🏎️','Vehicle Pack','Brookhaven RP',240],['brook','💨','Vehicle Speed','Brookhaven RP',140],['brook','🎵','Music Unlocked','Brookhaven RP',150],['brook','🔥','On Demand Fire','Brookhaven RP',95],['brook','🎨','Car Customizer','Brookhaven RP',110],['brook','🐴','Horse Unlocked','Brookhaven RP',115],['brook','🏠','Penthouse & Yacht','Brookhaven RP',260],['brook','🎭','Faces Unlocked','Brookhaven RP',85],
+['bf','🐆','Leopard Fruit','Blox Fruits (Трейд)',380],['bf','🦊','Kitsune Fruit','Blox Fruits (Трейд)',520],['bf','🐉','Dragon Fruit','Blox Fruits (Трейд)',600],['bf','✨','2x Mastery Pass','Blox Fruits (Gamepass)',290],['bf','💰','2x Money Pass','Blox Fruits (Gamepass)',290],
+['am','🧪','Ride-A-Pet Potion','Adopt Me!',110],['am','🪽','Fly-A-Pet Potion','Adopt Me!',190],['am','🦄','Neon Unicorn (FR)','Adopt Me!',340],['am','🐢','Turtle (FR)','Adopt Me!',420],['am','🥚','3x Legend Eggs','Adopt Me!',150],
+['mm2','🗡️','Random Godly','Murder Mystery 2',130],['mm2','🌈','Chroma Knife','Murder Mystery 2',270],['mm2','❄️','Icebreaker Set','Murder Mystery 2',360],['mm2','📻','Radio Gamepass','Murder Mystery 2',280],['mm2','💎','Elite Gamepass','Murder Mystery 2',310],
+['ps99','🐱','Huge Happy Computer','Pet Sim 99',240],['ps99','🦖','Huge Hell Rock','Pet Sim 99',260],['ps99','💎','10M Diamonds','Pet Sim 99',120],['ps99','🧲','Super Drops Pass','Pet Sim 99',490],['ps99','🍀','Ultra Lucky Pass','Pet Sim 99',310],
+['bb','⚔️','Limited Sword','Blade Ball',210],['bb','💥','Unique Explosion','Blade Ball',170],['bb','🌀','500 Tokens','Blade Ball',190],['bb','👑','VIP Gamepass','Blade Ball',250],['bb','🎡','10x Wheel Spins','Blade Ball',140],
+['ttd','📺','Upgraded Titan Cinemaman','Toilet TD',230],['ttd','🕰️','Chief Clockman','Toilet TD',460],['ttd','🎥','Hyper UTS','Toilet TD',410],['ttd','💎','5,000 Gems','Toilet TD',160],['ttd','🍀','2x Luck Gamepass','Toilet TD',270]
 ];
-
-const SERVER_URL = "https://" + "borovyk-shop" + ".onrender.com";
-let selectedItem = null;
-let currentCat = 'all';
-
-window.onload = function() {
-  if (window.Telegram && window.Telegram.WebApp) {
-    window.Telegram.WebApp.expand();
-  }
-  renderProducts();
-};
-
-function renderProducts() {
-  const grid = document.getElementById('catalog');
-  const query = document.getElementById('searchInput').value.toLowerCase().trim();
-  grid.innerHTML = '';
-
-  const list = PRODUCTS.filter(p => {
-    const matchCat = currentCat === 'all' || p.cat === currentCat;
-    const matchSearch = p.name.toLowerCase().includes(query) || p.info.toLowerCase().includes(query);
+const URL="https://"+"borovyk-shop"+".onrender.com";let sel=null,cur='all',busy=0;
+window.onload=()=>{if(window.Telegram&&window.Telegram.WebApp)window.Telegram.WebApp.expand();draw()};
+function draw(){
+const g=document.getElementById('g'),q=document.getElementById('q').value.toLowerCase().trim();g.innerHTML='';
+P.filter(x=>(cur==='all'||x[0]===cur)&&(x[2].toLowerCase().includes(q)||x[3].toLowerCase().includes(q))).forEach(x=>{
+const c=document.createElement('div');c.className='card';
+c.innerHTML='<div class="ico">'+x[1]+'</div><div class="name">'+x[2]+'</div><div class="info">'+x[3]+'</div>';
+const b=document.createElement('div');b.className='btn';b.innerText='Купити за '+x[4]+' ⭐';b.onclick=()=>oo(x[2],x[4]);
+c.appendChild(b);g.appendChild(c)});
+}
+function cat(c,e){cur=c;document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));e.classList.add('active');draw()}
+function oo(n,p){sel={n,p};document.getElementById('mt').innerText=n;document.getElementById('mp').innerText='Вартість: '+p+' ⭐. Введіть нік у Roblox:';document.getElementById('cb').innerText='Оплатити '+p+' ⭐';document.getElementById('m').style.display='flex'}
+function cm(){document.getElementById('m').style.display='none'}
+async function pay(){
+if(busy)return;const nk=document.getElementById('nk').value.trim();if(!nk)return alert('Введіть нік у Roblox!');
+const b=document.getElementById('cb');busy=1;b.innerText='Зачекайте...';
+try{const r=await fetch(URL+'/create-invoice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:sel.n,price:sel.p,nick:nk})});
+const d=await r.json();if(d.url&&window.Telegram&&window.Telegram.WebApp){cm();window.Telegram.WebApp.openInvoice(d.url,s=>{if(s==='paid')window.Telegram.WebApp.showAlert('✅ Оплачено! Замовлення передано адміну.')})}else alert('Помилка рахунку');
+}catch(e){alert('Сервер прокидається (25 сек), спробуйте ще раз!')}finally{busy=0;b.innerText='Оплатити '+sel.p+' ⭐'}}
+</script>
+</body>
+</html>
