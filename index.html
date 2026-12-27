@@ -29,6 +29,7 @@ body{font-family:sans-serif;background:#18181b;color:#fff;margin:0;padding:16px}
 <input type="text" id="q" class="search" placeholder="🔍 Пошук товару або гри..." oninput="draw()">
 <div class="tabs">
 <div class="tab active" onclick="cat('all',this)">Усі</div>
+<div class="tab" onclick="cat('forest',this)">99 Ночей у лісі</div>
 <div class="tab" onclick="cat('robux',this)">Robux & Premium</div>
 <div class="tab" onclick="cat('rivals',this)">Rivals Бандли</div>
 <div class="tab" onclick="cat('brook',this)">Brookhaven RP</div>
@@ -43,6 +44,7 @@ body{font-family:sans-serif;background:#18181b;color:#fff;margin:0;padding:16px}
 <div class="modal" id="m"><div class="mbox"><h3 id="mt" style="margin:0 0 6px"></h3><p id="mp" style="color:#a1a1aa;font-size:13px;margin:0"></p><input type="text" id="nk" class="inp" placeholder="Нік у Roblox"><div class="mbtns"><div class="bc" onclick="cm()">Скасувати</div><div class="bp" id="cb" onclick="pay()">Оплатити ⭐</div></div></div></div>
 <script>
 const P=[
+['forest','🦌','VIP Pass (99 Ночей)','99 Nights in the Forest',280],['forest','🔦','Night Vision / Flashlight','99 Nights in the Forest',150],['forest','🪓','Starter Survival Pack','99 Nights in the Forest',130],['forest','❤️','Revive Token (3x)','99 Nights in the Forest',110],['forest','🏃','Faster Sprint Pass','99 Nights in the Forest',190],
 ['robux','👑','Roblox Premium 450','450 Robux/міс',320],['robux','💎','Roblox Premium 1000','1000 Robux/міс',620],['robux','🏆','Roblox Premium 2200','2200 Robux/міс',1200],['robux','➕','Roblox Plus (Roblox+)','Розширені функції',190],['robux','🪙','100 Robux','Швидке поповнення',75],['robux','💵','400 Robux','Вигідний пак',280],['robux','💰','800 Robux','Максимальний запас',540],
 ['rivals','🔫','Classic Bundle','Rivals (Подарунок)',220],['rivals','💣','Heavy Duty Bundle','Rivals (Подарунок)',320],['rivals','⚡','Energy Bundle','Rivals (Подарунок)',450],['rivals','👾','Pixel Bundle','Rivals (Подарунок)',290],['rivals','🛸','Exogun Bundle','Rivals (Подарунок)',350],
 ['brook','👑','VIP Gamepass','Brookhaven RP',480],['brook','🏰','Premium Houses','Brookhaven RP',210],['brook','🏎️','Vehicle Pack','Brookhaven RP',240],['brook','💨','Vehicle Speed','Brookhaven RP',140],['brook','🎵','Music Unlocked','Brookhaven RP',150],['brook','🔥','On Demand Fire','Brookhaven RP',95],['brook','🎨','Car Customizer','Brookhaven RP',110],['brook','🐴','Horse Unlocked','Brookhaven RP',115],['brook','🏠','Penthouse & Yacht','Brookhaven RP',260],['brook','🎭','Faces Unlocked','Brookhaven RP',85],
