@@ -13,7 +13,7 @@ body{font-family:sans-serif;background:#18181b;color:#fff;margin:0;padding:16px}
 .head{text-align:center;margin-bottom:14px}
 .head h1{margin:0;font-size:22px}
 .head p{color:#a1a1aa;font-size:13px;margin:4px 0 0}
-.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:16px;padding-bottom:4px}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:16px;padding-bottom:6px}
 .tab{background:#27272a;color:#a1a1aa;border:none;border-radius:20px;padding:8px 14px;font-size:13px;font-weight:600;white-space:nowrap}
 .tab.active{background:#3b82f6;color:#fff}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -36,15 +36,17 @@ body{font-family:sans-serif;background:#18181b;color:#fff;margin:0;padding:16px}
 
 <div class="head">
   <h1>🍄 Borovyk Shop</h1>
-  <p>Товари Roblox, Rivals та Brookhaven RP за ⭐</p>
+  <p>Товари Roblox, Rivals, Brookhaven, Blox Fruits та MM2 за ⭐</p>
 </div>
 
 <div class="tabs" id="tabs">
   <button class="tab active" onclick="filterCat('all', this)">Усі</button>
-  <button class="tab" onclick="filterCat('brookhaven', this)">Brookhaven RP</button>
   <button class="tab" onclick="filterCat('rivals', this)">Rivals Бандли</button>
+  <button class="tab" onclick="filterCat('brookhaven', this)">Brookhaven RP</button>
+  <button class="tab" onclick="filterCat('bloxfruits', this)">Blox Fruits</button>
+  <button class="tab" onclick="filterCat('adoptme', this)">Adopt Me!</button>
+  <button class="tab" onclick="filterCat('mm2', this)">Murder Mystery 2</button>
   <button class="tab" onclick="filterCat('robux', this)">Robux</button>
-  <button class="tab" onclick="filterCat('pets', this)">Пети та Речі</button>
 </div>
 
 <div class="grid" id="catalog"></div>
@@ -63,7 +65,14 @@ body{font-family:sans-serif;background:#18181b;color:#fff;margin:0;padding:16px}
 
 <script>
 const PRODUCTS = [
-  // === BROOKHAVEN RP (10 ТОВАРІВ) ===
+  // === RIVALS БАНДЛИ ===
+  { cat: 'rivals', ico: '🔫', name: 'Classic Bundle', info: 'Roblox Rivals (Подарунок)', price: 220 },
+  { cat: 'rivals', ico: '💣', name: 'Heavy Duty Bundle', info: 'Roblox Rivals (Подарунок)', price: 320 },
+  { cat: 'rivals', ico: '⚡', name: 'Energy Bundle', info: 'Roblox Rivals (Подарунок)', price: 450 },
+  { cat: 'rivals', ico: '👾', name: 'Pixel Bundle', info: 'Roblox Rivals (Подарунок)', price: 290 },
+  { cat: 'rivals', ico: '🛸', name: 'Exogun Bundle', info: 'Roblox Rivals (Подарунок)', price: 350 },
+
+  // === BROOKHAVEN RP ===
   { cat: 'brookhaven', ico: '👑', name: 'VIP Gamepass', info: 'Brookhaven RP (Елітний статус)', price: 480 },
   { cat: 'brookhaven', ico: '🏰', name: 'Premium Houses', info: 'Brookhaven RP (Усі вілли)', price: 210 },
   { cat: 'brookhaven', ico: '🏎️', name: 'Vehicle Pack', info: 'Brookhaven RP (Суперкари)', price: 240 },
@@ -73,20 +82,33 @@ const PRODUCTS = [
   { cat: 'brookhaven', ico: '🎨', name: 'Car Customizer', info: 'Brookhaven RP (Тюнінг авто)', price: 110 },
   { cat: 'brookhaven', ico: '🐴', name: 'Horse Unlocked', info: 'Brookhaven RP (Усі коні)', price: 115 },
   { cat: 'brookhaven', ico: '🏠', name: 'Penthouse & Yacht', info: 'Brookhaven RP (Пентхаус і яхта)', price: 260 },
-  { cat: 'brookhaven', ico: '🎭', name: 'Faces Unlocked', info: 'Brookhaven RP (Усі емоції/обличчя)', price: 85 },
+  { cat: 'brookhaven', ico: '🎭', name: 'Faces Unlocked', info: 'Brookhaven RP (Усі обличчя)', price: 85 },
 
-  // === RIVALS БАНДЛИ ===
-  { cat: 'rivals', ico: '🔫', name: 'Classic Bundle', info: 'Roblox Rivals (Подарунок)', price: 220 },
-  { cat: 'rivals', ico: '💣', name: 'Heavy Duty Bundle', info: 'Roblox Rivals (Подарунок)', price: 320 },
-  { cat: 'rivals', ico: '⚡', name: 'Energy Bundle', info: 'Roblox Rivals (Подарунок)', price: 450 },
-  { cat: 'rivals', ico: '👾', name: 'Pixel Bundle', info: 'Roblox Rivals (Подарунок)', price: 290 },
-  { cat: 'rivals', ico: '🛸', name: 'Exogun Bundle', info: 'Roblox Rivals (Подарунок)', price: 350 },
+  // === BLOX FRUITS ===
+  { cat: 'bloxfruits', ico: '🐆', name: 'Leopard Fruit', info: 'Blox Fruits (Трейд)', price: 380 },
+  { cat: 'bloxfruits', ico: '🦊', name: 'Kitsune Fruit', info: 'Blox Fruits (Трейд)', price: 520 },
+  { cat: 'bloxfruits', ico: '🐉', name: 'Dragon Fruit', info: 'Blox Fruits (Трейд)', price: 600 },
+  { cat: 'bloxfruits', ico: '✨', name: '2x Mastery Pass', info: 'Blox Fruits (Gamepass)', price: 290 },
+  { cat: 'bloxfruits', ico: '💰', name: '2x Money Pass', info: 'Blox Fruits (Gamepass)', price: 290 },
 
-  // === ROBUX ТА ІНШЕ ===
+  // === ADOPT ME! ===
+  { cat: 'adoptme', ico: '🧪', name: 'Ride-A-Pet Potion', info: 'Adopt Me! (Зілля їзди)', price: 110 },
+  { cat: 'adoptme', ico: '🪽', name: 'Fly-A-Pet Potion', info: 'Adopt Me! (Зілля польоту)', price: 190 },
+  { cat: 'adoptme', ico: '🦄', name: 'Neon Unicorn (FR)', info: 'Adopt Me! (Fly + Ride)', price: 340 },
+  { cat: 'adoptme', ico: '🐢', name: 'Turtle (FR)', info: 'Adopt Me! (Fly + Ride)', price: 420 },
+  { cat: 'adoptme', ico: '🥚', name: '3x Legend Eggs', info: 'Adopt Me! (Набір яєць)', price: 150 },
+
+  // === MURDER MYSTERY 2 ===
+  { cat: 'mm2', ico: '🗡️', name: 'Random Godly', info: 'MM2 (Випадковий Godly)', price: 130 },
+  { cat: 'mm2', ico: '🌈', name: 'Chroma Knife', info: 'MM2 (Хрома ніж)', price: 270 },
+  { cat: 'mm2', ico: '❄️', name: 'Icebreaker Set', info: 'MM2 (Ніж + Пістолет)', price: 360 },
+  { cat: 'mm2', ico: '📻', name: 'Radio Gamepass', info: 'MM2 (Подарунок пропуску)', price: 280 },
+  { cat: 'mm2', ico: '💎', name: 'Elite Gamepass', info: 'MM2 (Подарунок пропуску)', price: 310 },
+
+  // === ROBUX ===
   { cat: 'robux', ico: '🪙', name: '100 Robux', info: 'Швидке поповнення', price: 75 },
-  { cat: 'robux', ico: '💰', name: '400 Robux', info: 'Вигідний пак', price: 280 },
-  { cat: 'robux', ico: '💎', name: '800 Robux', info: 'Максимальний запас', price: 540 },
-  { cat: 'pets', ico: '🐉', name: 'Рідкісний Пет', info: 'Трейд у грі', price: 150 }
+  { cat: 'robux', ico: '💵', name: '400 Robux', info: 'Вигідний пак', price: 280 },
+  { cat: 'robux', ico: '💎', name: '800 Robux', info: 'Максимальний запас', price: 540 }
 ];
 
 const SERVER_URL = "https://" + "borovyk-shop" + ".onrender.com";
