@@ -1,116 +1,37 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Borovyk Shop — Roblox</title>
-    <script src="https://telegram.org"></script>
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background-color: var(--tg-theme-bg-color, #18181b);
-            color: var(--tg-theme-text-color, #ffffff);
-            margin: 0;
-            padding: 16px;
-        }
-        .header {
-            text-align: center;
-            margin-bottom: 20px;
-        }
-        .header h1 {
-            margin: 0;
-            font-size: 24px;
-        }
-        .header p {
-            color: var(--tg-theme-hint-color, #a1a1aa);
-            font-size: 14px;
-            margin-top: 4px;
-        }
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-        }
-        .card {
-            background-color: var(--tg-theme-secondary-bg-color, #27272a);
-            border-radius: 14px;
-            padding: 12px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-        }
-        .emoji {
-            font-size: 46px;
-            margin-bottom: 8px;
-        }
-        .title {
-            font-weight: 600;
-            font-size: 15px;
-            margin-bottom: 4px;
-        }
-        .desc {
-            font-size: 12px;
-            color: var(--tg-theme-hint-color, #a1a1aa);
-            margin-bottom: 12px;
-        }
-        .btn {
-            background-color: var(--tg-theme-button-color, #3b82f6);
-            color: var(--tg-theme-button-text-color, #ffffff);
-            border: none;
-            border-radius: 10px;
-            padding: 10px 12px;
-            font-weight: 600;
-            font-size: 13px;
-            width: 100%;
-            cursor: pointer;
-            margin-top: auto;
-        }
-        .btn:active {
-            opacity: 0.8;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Borovyk Shop</title>
+<script src="https://telegram.org"></script>
+<style>
+body{font-family:sans-serif;background:#18181b;color:#fff;margin:0;padding:16px}
+.head{text-align:center;margin-bottom:18px}
+.head h1{margin:0;font-size:22px}
+.head p{color:#a1a1aa;font-size:13px;margin:4px 0 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#27272a;border-radius:14px;padding:12px;text-align:center;display:flex;flex-direction:column}
+.ico{font-size:44px;margin-bottom:6px}
+.name{font-weight:700;font-size:15px}
+.info{font-size:12px;color:#a1a1aa;margin:4px 0 12px}
+.btn{background:#3b82f6;color:#fff;border:none;border-radius:10px;padding:10px;font-weight:700;font-size:13px;margin-top:auto}
+</style>
 </head>
 <body>
-
-    <div class="header">
-        <h1>🍄 Borovyk Shop</h1>
-        <p>Товари Roblox за вигідними цінами в ⭐</p>
-    </div>
-
-    <div class="grid" id="catalog"></div>
-
-    <script>
-        const tg = window.Telegram.WebApp;
-        tg.expand();
-
-        const products = [
-            { id: 'robux_100', emoji: '🪙', title: '100 Robux', desc: 'Швидке поповнення', price: 75 },
-            { id: 'robux_400', emoji: '💰', title: '400 Robux', desc: 'Вигідний пак', price: 280 },
-            { id: 'pet_1', emoji: '🐉', title: 'Рідкісний Пет', desc: 'Трейд у грі', price: 150 },
-            { id: 'pass_1', emoji: '🎟️', title: 'Gamepass', desc: 'Будь-який режим', price: 200 }
-        ];
-
-        const catalogEl = document.getElementById('catalog');
-
-        products.forEach(item => {
-            const card = document.createElement('div');
-            card.className = 'card';
-            card.innerHTML = `
-                <div class="emoji">${item.emoji}</div>
-                <div class="title">${item.title}</div>
-                <div class="desc">${item.desc}</div>
-                <button class="btn" onclick="buyItem('${item.id}', '${item.title}', ${item.price})">
-                    Купити за ${item.price} ⭐
-                </button>
-            `;
-            catalogEl.appendChild(card);
-        });
-
-        function buyItem(id, title, price) {
-            const orderData = JSON.stringify({ id, title, price });
-            tg.sendData(orderData);
-        }
-    </script>
+<div class="head">
+<h1>🍄 Borovyk Shop</h1>
+<p>Товари Roblox за вигідними цінами в ⭐</p>
+</div>
+<div class="grid">
+<div class="card"><div class="ico">🪙</div><div class="name">100 Robux</div><div class="info">Швидке поповнення</div><button class="btn" onclick="buy('100 Robux',75)">Купити за 75 ⭐</button></div>
+<div class="card"><div class="ico">💰</div><div class="name">400 Robux</div><div class="info">Вигідний пак</div><button class="btn" onclick="buy('400 Robux',280)">Купити за 280 ⭐</button></div>
+<div class="card"><div class="ico">🐉</div><div class="name">Рідкісний Пет</div><div class="info">Трейд у грі</div><button class="btn" onclick="buy('Рідкісний Пет',150)">Купити за 150 ⭐</button></div>
+<div class="card"><div class="ico">🎟️</div><div class="name">Gamepass</div><div class="info">Будь-який режим</div><button class="btn" onclick="buy('Gamepass',200)">Купити за 200 ⭐</button></div>
+</div>
+<script>
+const tg=window.Telegram.WebApp;tg.expand();
+function buy(item,price){tg.showAlert('Ви обрали: '+item+' за '+price+' ⭐.\nЗараз підключимо оплату!');}
+</script>
 </body>
 </html>
