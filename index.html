@@ -36,17 +36,17 @@ body{font-family:sans-serif;background:#18181b;color:#fff;margin:0;padding:16px}
 
 <div class="head">
   <h1>🍄 Borovyk Shop</h1>
-  <p>Товари Roblox, Rivals, Brookhaven, Blox Fruits та MM2 за ⭐</p>
+  <p>Товари Roblox, Premium, Rivals, Brookhaven та MM2 за ⭐</p>
 </div>
 
 <div class="tabs" id="tabs">
   <button class="tab active" onclick="filterCat('all', this)">Усі</button>
+  <button class="tab" onclick="filterCat('robux', this)">Robux & Premium</button>
   <button class="tab" onclick="filterCat('rivals', this)">Rivals Бандли</button>
   <button class="tab" onclick="filterCat('brookhaven', this)">Brookhaven RP</button>
   <button class="tab" onclick="filterCat('bloxfruits', this)">Blox Fruits</button>
   <button class="tab" onclick="filterCat('adoptme', this)">Adopt Me!</button>
   <button class="tab" onclick="filterCat('mm2', this)">Murder Mystery 2</button>
-  <button class="tab" onclick="filterCat('robux', this)">Robux</button>
 </div>
 
 <div class="grid" id="catalog"></div>
@@ -65,6 +65,15 @@ body{font-family:sans-serif;background:#18181b;color:#fff;margin:0;padding:16px}
 
 <script>
 const PRODUCTS = [
+  // === ROBUX ТА ПІДПИСКИ PREMIUM / PLUS ===
+  { cat: 'robux', ico: '👑', name: 'Roblox Premium 450', info: '450 Robux/міс + бонуси', price: 320 },
+  { cat: 'robux', ico: '💎', name: 'Roblox Premium 1000', info: '1000 Robux/міс + бонуси', price: 620 },
+  { cat: 'robux', ico: '🏆', name: 'Roblox Premium 2200', info: '2200 Robux/міс + бонуси', price: 1200 },
+  { cat: 'robux', ico: '➕', name: 'Roblox Plus (Roblox+)', info: 'Розширені функції', price: 190 },
+  { cat: 'robux', ico: '🪙', name: '100 Robux', info: 'Швидке поповнення', price: 75 },
+  { cat: 'robux', ico: '💵', name: '400 Robux', info: 'Вигідний пак', price: 280 },
+  { cat: 'robux', ico: '💰', name: '800 Robux', info: 'Максимальний запас', price: 540 },
+
   // === RIVALS БАНДЛИ ===
   { cat: 'rivals', ico: '🔫', name: 'Classic Bundle', info: 'Roblox Rivals (Подарунок)', price: 220 },
   { cat: 'rivals', ico: '💣', name: 'Heavy Duty Bundle', info: 'Roblox Rivals (Подарунок)', price: 320 },
@@ -103,12 +112,7 @@ const PRODUCTS = [
   { cat: 'mm2', ico: '🌈', name: 'Chroma Knife', info: 'MM2 (Хрома ніж)', price: 270 },
   { cat: 'mm2', ico: '❄️', name: 'Icebreaker Set', info: 'MM2 (Ніж + Пістолет)', price: 360 },
   { cat: 'mm2', ico: '📻', name: 'Radio Gamepass', info: 'MM2 (Подарунок пропуску)', price: 280 },
-  { cat: 'mm2', ico: '💎', name: 'Elite Gamepass', info: 'MM2 (Подарунок пропуску)', price: 310 },
-
-  // === ROBUX ===
-  { cat: 'robux', ico: '🪙', name: '100 Robux', info: 'Швидке поповнення', price: 75 },
-  { cat: 'robux', ico: '💵', name: '400 Robux', info: 'Вигідний пак', price: 280 },
-  { cat: 'robux', ico: '💎', name: '800 Robux', info: 'Максимальний запас', price: 540 }
+  { cat: 'mm2', ico: '💎', name: 'Elite Gamepass', info: 'MM2 (Подарунок пропуску)', price: 310 }
 ];
 
 const SERVER_URL = "https://" + "borovyk-shop" + ".onrender.com";
