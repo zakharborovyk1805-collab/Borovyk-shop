@@ -10,40 +10,116 @@ document.write('<scr' + 'ipt src="' + tgUrl + '"></scr' + 'ipt>');
 </script>
 <style>
 body{font-family:sans-serif;background:#18181b;color:#fff;margin:0;padding:16px}
-.head{text-align:center;margin-bottom:18px}
+.head{text-align:center;margin-bottom:14px}
 .head h1{margin:0;font-size:22px}
 .head p{color:#a1a1aa;font-size:13px;margin:4px 0 0}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:16px;padding-bottom:4px}
+.tab{background:#27272a;color:#a1a1aa;border:none;border-radius:20px;padding:8px 14px;font-size:13px;font-weight:600;white-space:nowrap}
+.tab.active{background:#3b82f6;color:#fff}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .card{background:#27272a;border-radius:14px;padding:12px;text-align:center;display:flex;flex-direction:column}
-.ico{font-size:44px;margin-bottom:6px}
+.ico{font-size:42px;margin-bottom:6px}
 .name{font-weight:700;font-size:15px}
 .info{font-size:12px;color:#a1a1aa;margin:4px 0 12px}
 .btn{background:#3b82f6;color:#fff;border:none;border-radius:10px;padding:10px;font-weight:700;font-size:13px;margin-top:auto}
-.btn:active{opacity:0.7}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);align-items:center;justify-content:center;padding:16px;z-index:10}
+.modal-box{background:#27272a;border-radius:16px;padding:20px;width:100%;max-width:340px;text-align:center}
+.modal-box h3{margin:0 0 8px;font-size:18px}
+.modal-box p{color:#a1a1aa;font-size:13px;margin:0 0 14px}
+.inp{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #3f3f46;background:#18181b;color:#fff;font-size:15px;margin-bottom:12px;outline:none}
+.modal-btns{display:flex;gap:8px}
+.btn-cancel{background:#3f3f46;color:#fff;border:none;border-radius:10px;padding:10px;font-weight:600;flex:1}
+.btn-pay{background:#3b82f6;color:#fff;border:none;border-radius:10px;padding:10px;font-weight:700;flex:2}
 </style>
 </head>
 <body>
+
 <div class="head">
-<h1>🍄 Borovyk Shop</h1>
-<p>Товари Roblox за вигідними цінами в ⭐</p>
+  <h1>🍄 Borovyk Shop</h1>
+  <p>Товари Roblox за вигідними цінами в ⭐</p>
 </div>
-<div class="grid">
-<div class="card"><div class="ico">🪙</div><div class="name">100 Robux</div><div class="info">Швидке поповнення</div><button class="btn" onclick="buy(this,'100 Robux',75)">Купити за 75 ⭐</button></div>
-<div class="card"><div class="ico">💰</div><div class="name">400 Robux</div><div class="info">Вигідний пак</div><button class="btn" onclick="buy(this,'400 Robux',280)">Купити за 280 ⭐</button></div>
-<div class="card"><div class="ico">🐉</div><div class="name">Рідкісний Пет</div><div class="info">Трейд у грі</div><button class="btn" onclick="buy(this,'Рідкісний Пет',150)">Купити за 150 ⭐</button></div>
-<div class="card"><div class="ico">🎟️</div><div class="name">Gamepass</div><div class="info">Будь-який режим</div><button class="btn" onclick="buy(this,'Gamepass',200)">Купити за 200 ⭐</button></div>
+
+<div class="tabs" id="tabs">
+  <button class="tab active" onclick="filterCat('all', this)">Усі</button>
+  <button class="tab" onclick="filterCat('robux', this)">Robux</button>
+  <button class="tab" onclick="filterCat('pets', this)">Пети та Речі</button>
+  <button class="tab" onclick="filterCat('pass', this)">Gamepass</button>
 </div>
+
+<div class="grid" id="catalog"></div>
+
+<div class="modal" id="nickModal">
+  <div class="modal-box">
+    <h3 id="mTitle">Оформлення</h3>
+    <p id="mPrice">Введіть ваш точний нік у Roblox:</p>
+    <input type="text" id="robloxNick" class="inp" placeholder="Наприклад: ProGamer2026">
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeModal()">Скасувати</button>
+      <button class="btn-pay" id="confirmBtn" onclick="startPay()">Оплатити ⭐</button>
+    </div>
+  </div>
+</div>
+
 <script>
+const PRODUCTS = [
+  { cat: 'robux', ico: '🪙', name: '100 Robux', info: 'Швидке поповнення', price: 75 },
+  { cat: 'robux', ico: '💰', name: '400 Robux', info: 'Вигідний пак', price: 280 },
+  { cat: 'robux', ico: '💎', name: '800 Robux', info: 'Максимальний запас', price: 540 },
+  { cat: 'pets', ico: '🐉', name: 'Рідкісний Пет', info: 'Трейд у грі', price: 150 },
+  { cat: 'pets', ico: '⚔️', name: 'Легендарний меч', info: 'Миттєва передача', price: 120 },
+  { cat: 'pass', ico: '🎟️', name: 'VIP Gamepass', info: 'Будь-який режим', price: 200 }
+];
+
 const SERVER_URL = "https://" + "borovyk-shop" + ".onrender.com";
+let selectedItem = null;
 
 window.onload = function() {
   if (window.Telegram && window.Telegram.WebApp) {
     window.Telegram.WebApp.expand();
   }
+  renderProducts('all');
 };
 
-async function buy(btn, title, price) {
-  const oldText = btn.innerText;
+function renderProducts(cat) {
+  const grid = document.getElementById('catalog');
+  grid.innerHTML = '';
+  const list = cat === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.cat === cat);
+  list.forEach(p => {
+    grid.innerHTML += `
+      <div class="card">
+        <div class="ico">${p.ico}</div>
+        <div class="name">${p.name}</div>
+        <div class="info">${p.info}</div>
+        <button class="btn" onclick="openOrder('${p.name}', ${p.price})">Купити за ${p.price} ⭐</button>
+      </div>`;
+  });
+}
+
+function filterCat(cat, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(cat);
+}
+
+function openOrder(name, price) {
+  selectedItem = { name, price };
+  document.getElementById('mTitle').innerText = name;
+  document.getElementById('mPrice').innerText = `Вартість: ${price} ⭐. Введіть ваш нік у Roblox:`;
+  document.getElementById('confirmBtn').innerText = `Оплатити ${price} ⭐`;
+  document.getElementById('nickModal').style.display = 'flex';
+}
+
+function closeModal() {
+  document.getElementById('nickModal').style.display = 'none';
+}
+
+async function startPay() {
+  const nick = document.getElementById('robloxNick').value.trim();
+  if (!nick) {
+    alert("Будь ласка, введіть ваш нік у Roblox!");
+    return;
+  }
+  const btn = document.getElementById('confirmBtn');
   btn.innerText = "Зачекайте...";
   btn.disabled = true;
 
@@ -51,22 +127,23 @@ async function buy(btn, title, price) {
     const res = await fetch(SERVER_URL + "/create-invoice", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title, price })
+      body: JSON.stringify({ title: selectedItem.name, price: selectedItem.price, nick: nick })
     });
     const data = await res.json();
     if (data.url && window.Telegram && window.Telegram.WebApp) {
+      closeModal();
       window.Telegram.WebApp.openInvoice(data.url, function(status) {
         if (status === "paid") {
-          window.Telegram.WebApp.showAlert("✅ Оплата пройшла успішно! Закрийте магазин і напишіть боту ваш нік у Roblox.");
+          window.Telegram.WebApp.showAlert("✅ Оплата пройшла! Ваше замовлення вже передано адміну.");
         }
       });
     } else {
-      alert("Помилка сервера: перевірте BOT_TOKEN у налаштуваннях Render.");
+      alert("Помилка створення рахунку.");
     }
   } catch (e) {
-    alert("Сервер прокидається (зачекайте 25 сек) і натисніть ще раз!");
+    alert("Сервер прокидається (зачекайте 25 сек) і спробуйте ще раз!");
   } finally {
-    btn.innerText = oldText;
+    btn.innerText = `Оплатити ${selectedItem.price} ⭐`;
     btn.disabled = false;
   }
 }
