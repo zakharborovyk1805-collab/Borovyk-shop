@@ -36,15 +36,15 @@ body{font-family:sans-serif;background:#18181b;color:#fff;margin:0;padding:16px}
 
 <div class="head">
   <h1>🍄 Borovyk Shop</h1>
-  <p>Товари Roblox та Rivals за вигідними цінами в ⭐</p>
+  <p>Товари Roblox, Rivals та Brookhaven RP за ⭐</p>
 </div>
 
 <div class="tabs" id="tabs">
   <button class="tab active" onclick="filterCat('all', this)">Усі</button>
+  <button class="tab" onclick="filterCat('brookhaven', this)">Brookhaven RP</button>
   <button class="tab" onclick="filterCat('rivals', this)">Rivals Бандли</button>
   <button class="tab" onclick="filterCat('robux', this)">Robux</button>
   <button class="tab" onclick="filterCat('pets', this)">Пети та Речі</button>
-  <button class="tab" onclick="filterCat('pass', this)">Gamepass</button>
 </div>
 
 <div class="grid" id="catalog"></div>
@@ -63,16 +63,30 @@ body{font-family:sans-serif;background:#18181b;color:#fff;margin:0;padding:16px}
 
 <script>
 const PRODUCTS = [
+  // === BROOKHAVEN RP (10 ТОВАРІВ) ===
+  { cat: 'brookhaven', ico: '👑', name: 'VIP Gamepass', info: 'Brookhaven RP (Елітний статус)', price: 480 },
+  { cat: 'brookhaven', ico: '🏰', name: 'Premium Houses', info: 'Brookhaven RP (Усі вілли)', price: 210 },
+  { cat: 'brookhaven', ico: '🏎️', name: 'Vehicle Pack', info: 'Brookhaven RP (Суперкари)', price: 240 },
+  { cat: 'brookhaven', ico: '💨', name: 'Vehicle Speed', info: 'Brookhaven RP (Макс. швидкість)', price: 140 },
+  { cat: 'brookhaven', ico: '🎵', name: 'Music Unlocked', info: 'Brookhaven RP (Своя музика)', price: 150 },
+  { cat: 'brookhaven', ico: '🔥', name: 'On Demand Fire', info: 'Brookhaven RP (Керування вогнем)', price: 95 },
+  { cat: 'brookhaven', ico: '🎨', name: 'Car Customizer', info: 'Brookhaven RP (Тюнінг авто)', price: 110 },
+  { cat: 'brookhaven', ico: '🐴', name: 'Horse Unlocked', info: 'Brookhaven RP (Усі коні)', price: 115 },
+  { cat: 'brookhaven', ico: '🏠', name: 'Penthouse & Yacht', info: 'Brookhaven RP (Пентхаус і яхта)', price: 260 },
+  { cat: 'brookhaven', ico: '🎭', name: 'Faces Unlocked', info: 'Brookhaven RP (Усі емоції/обличчя)', price: 85 },
+
+  // === RIVALS БАНДЛИ ===
   { cat: 'rivals', ico: '🔫', name: 'Classic Bundle', info: 'Roblox Rivals (Подарунок)', price: 220 },
   { cat: 'rivals', ico: '💣', name: 'Heavy Duty Bundle', info: 'Roblox Rivals (Подарунок)', price: 320 },
   { cat: 'rivals', ico: '⚡', name: 'Energy Bundle', info: 'Roblox Rivals (Подарунок)', price: 450 },
   { cat: 'rivals', ico: '👾', name: 'Pixel Bundle', info: 'Roblox Rivals (Подарунок)', price: 290 },
   { cat: 'rivals', ico: '🛸', name: 'Exogun Bundle', info: 'Roblox Rivals (Подарунок)', price: 350 },
+
+  // === ROBUX ТА ІНШЕ ===
   { cat: 'robux', ico: '🪙', name: '100 Robux', info: 'Швидке поповнення', price: 75 },
   { cat: 'robux', ico: '💰', name: '400 Robux', info: 'Вигідний пак', price: 280 },
   { cat: 'robux', ico: '💎', name: '800 Robux', info: 'Максимальний запас', price: 540 },
-  { cat: 'pets', ico: '🐉', name: 'Рідкісний Пет', info: 'Трейд у грі', price: 150 },
-  { cat: 'pass', ico: '🎟️', name: 'VIP Gamepass', info: 'Будь-який режим', price: 200 }
+  { cat: 'pets', ico: '🐉', name: 'Рідкісний Пет', info: 'Трейд у грі', price: 150 }
 ];
 
 const SERVER_URL = "https://" + "borovyk-shop" + ".onrender.com";
