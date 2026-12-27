@@ -8,24 +8,36 @@
 var u="https://"+"telegram.org"+"/js/telegram-web-app.js";document.write('<scr'+'ipt src="'+u+'"></scr'+'ipt>');
 </script>
 <style>
-body{font-family:sans-serif;background:#18181b;color:#fff;margin:0;padding:16px}
-.head{text-align:center;margin-bottom:12px}.head h1{margin:0;font-size:22px}.head p{color:#a1a1aa;font-size:13px;margin:4px 0 0}
-.search{width:100%;box-sizing:border-box;padding:10px 14px;border-radius:12px;border:1px solid #3f3f46;background:#27272a;color:#fff;font-size:14px;margin-bottom:12px;outline:none}
+body{font-family:sans-serif;background:#121215;color:#fff;margin:0;padding:16px}
+.head{text-align:center;margin-bottom:12px}.head h1{margin:0;font-size:23px;letter-spacing:-0.5px}.head p{color:#a1a1aa;font-size:13px;margin:4px 0 10px}
+.links{display:flex;justify-content:center;gap:8px;margin-bottom:12px}
+.lbtn{background:#27272a;color:#e4e4e7;border:1px solid #3f3f46;border-radius:10px;padding:7px 14px;font-size:12px;font-weight:600;cursor:pointer}
+.search{width:100%;box-sizing:border-box;padding:11px 14px;border-radius:12px;border:1px solid #3f3f46;background:#1e1e22;color:#fff;font-size:14px;margin-bottom:12px;outline:none}
 .tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:16px;padding-bottom:6px}
-.tab{background:#27272a;color:#a1a1aa;border-radius:20px;padding:8px 14px;font-size:13px;font-weight:600;white-space:nowrap}
-.tab.active{background:#3b82f6;color:#fff}
+.tab{background:#1e1e22;color:#a1a1aa;border:1px solid #2e2e34;border-radius:20px;padding:8px 14px;font-size:13px;font-weight:600;white-space:nowrap}
+.tab.active{background:#3b82f6;color:#fff;border-color:#3b82f6}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:#27272a;border-radius:14px;padding:12px;text-align:center;display:flex;flex-direction:column}
-.ico{font-size:40px;margin-bottom:6px}.name{font-weight:700;font-size:14px}.info{font-size:12px;color:#a1a1aa;margin:4px 0 12px}
-.btn{background:#3b82f6;color:#fff;border-radius:10px;padding:10px;font-weight:700;font-size:13px;margin-top:auto}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);align-items:center;justify-content:center;padding:16px;z-index:10}
-.mbox{background:#27272a;border-radius:16px;padding:20px;width:100%;max-width:340px;text-align:center}
-.inp{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #3f3f46;background:#18181b;color:#fff;font-size:15px;margin:12px 0;outline:none}
-.mbtns{display:flex;gap:8px}.bc{background:#3f3f46;color:#fff;border-radius:10px;padding:10px;font-weight:600;flex:1}.bp{background:#3b82f6;color:#fff;border-radius:10px;padding:10px;font-weight:700;flex:2}
+.card{position:relative;background:linear-gradient(180deg,#232329 0%,#1a1a1f 100%);border:1px solid #2e2e36;border-radius:16px;padding:14px 12px 12px;text-align:center;display:flex;flex-direction:column}
+.badge{position:absolute;top:8px;right:8px;background:#ef4444;color:#fff;font-size:10px;font-weight:800;padding:3px 7px;border-radius:8px;letter-spacing:0.3px}
+.badge.top{background:#f59e0b;color:#18181b}
+.ico{font-size:40px;margin:4px 0 6px}.name{font-weight:700;font-size:14px}.info{font-size:12px;color:#a1a1aa;margin:4px 0 12px}
+.btn{background:linear-gradient(90deg,#3b82f6,#2563eb);color:#fff;border-radius:10px;padding:10px;font-weight:700;font-size:13px;margin-top:auto;box-shadow:0 4px 12px rgba(37,99,235,0.25)}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);align-items:center;justify-content:center;padding:16px;z-index:10}
+.mbox{background:#232329;border:1px solid #3f3f46;border-radius:18px;padding:20px;width:100%;max-width:340px;text-align:center}
+.inp{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #3f3f46;background:#121215;color:#fff;font-size:15px;margin:12px 0 6px;outline:none}
+.hint{font-size:11px;color:#a1a1aa;margin-bottom:14px}
+.mbtns{display:flex;gap:8px}.bc{background:#3f3f46;color:#fff;border-radius:10px;padding:11px;font-weight:600;flex:1}.bp{background:#3b82f6;color:#fff;border-radius:10px;padding:11px;font-weight:700;flex:2}
 </style>
 </head>
 <body>
-<div class="head"><h1>🍄 Borovyk Shop</h1><p>Товари Roblox, Premium та топ-ігор за ⭐</p></div>
+<div class="head">
+  <h1>🍄 Borovyk Shop</h1>
+  <p>Миттєва видача товарів Roblox за Telegram Stars ⭐</p>
+  <div class="links">
+    <div class="lbtn" onclick="openTg('BorovykShop_bot')">⭐ Відгуки</div>
+    <div class="lbtn" onclick="openTg('BorovykShop_bot')">💬 Підтримка</div>
+  </div>
+</div>
 <input type="text" id="q" class="search" placeholder="🔍 Пошук товару або гри..." oninput="draw()">
 <div class="tabs">
 <div class="tab active" onclick="cat('all',this)">Усі</div>
@@ -41,27 +53,29 @@ body{font-family:sans-serif;background:#18181b;color:#fff;margin:0;padding:16px}
 <div class="tab" onclick="cat('ttd',this)">Toilet TD</div>
 </div>
 <div class="grid" id="g"></div>
-<div class="modal" id="m"><div class="mbox"><h3 id="mt" style="margin:0 0 6px"></h3><p id="mp" style="color:#a1a1aa;font-size:13px;margin:0"></p><input type="text" id="nk" class="inp" placeholder="Нік у Roblox"><div class="mbtns"><div class="bc" onclick="cm()">Скасувати</div><div class="bp" id="cb" onclick="pay()">Оплатити ⭐</div></div></div></div>
+<div class="modal" id="m"><div class="mbox"><h3 id="mt" style="margin:0 0 6px"></h3><p id="mp" style="color:#a1a1aa;font-size:13px;margin:0"></p><input type="text" id="nk" class="inp" placeholder="Ваш точний нік у Roblox"><div class="hint">⚠️ Перевірте нік без помилок перед оплатою</div><div class="mbtns"><div class="bc" onclick="cm()">Скасувати</div><div class="bp" id="cb" onclick="pay()">Оплатити ⭐</div></div></div></div>
 <script>
 const P=[
-['forest','🦌','VIP Pass (99 Ночей)','99 Nights in the Forest',280],['forest','🔦','Night Vision / Flashlight','99 Nights in the Forest',150],['forest','🪓','Starter Survival Pack','99 Nights in the Forest',130],['forest','❤️','Revive Token (3x)','99 Nights in the Forest',110],['forest','🏃','Faster Sprint Pass','99 Nights in the Forest',190],
-['robux','👑','Roblox Premium 450','450 Robux/міс',320],['robux','💎','Roblox Premium 1000','1000 Robux/міс',620],['robux','🏆','Roblox Premium 2200','2200 Robux/міс',1200],['robux','➕','Roblox Plus (Roblox+)','Розширені функції',190],['robux','🪙','100 Robux','Швидке поповнення',75],['robux','💵','400 Robux','Вигідний пак',280],['robux','💰','800 Robux','Максимальний запас',540],
-['rivals','🔫','Classic Bundle','Rivals (Подарунок)',220],['rivals','💣','Heavy Duty Bundle','Rivals (Подарунок)',320],['rivals','⚡','Energy Bundle','Rivals (Подарунок)',450],['rivals','👾','Pixel Bundle','Rivals (Подарунок)',290],['rivals','🛸','Exogun Bundle','Rivals (Подарунок)',350],
-['brook','👑','VIP Gamepass','Brookhaven RP',480],['brook','🏰','Premium Houses','Brookhaven RP',210],['brook','🏎️','Vehicle Pack','Brookhaven RP',240],['brook','💨','Vehicle Speed','Brookhaven RP',140],['brook','🎵','Music Unlocked','Brookhaven RP',150],['brook','🔥','On Demand Fire','Brookhaven RP',95],['brook','🎨','Car Customizer','Brookhaven RP',110],['brook','🐴','Horse Unlocked','Brookhaven RP',115],['brook','🏠','Penthouse & Yacht','Brookhaven RP',260],['brook','🎭','Faces Unlocked','Brookhaven RP',85],
-['bf','🐆','Leopard Fruit','Blox Fruits (Трейд)',380],['bf','🦊','Kitsune Fruit','Blox Fruits (Трейд)',520],['bf','🐉','Dragon Fruit','Blox Fruits (Трейд)',600],['bf','✨','2x Mastery Pass','Blox Fruits (Gamepass)',290],['bf','💰','2x Money Pass','Blox Fruits (Gamepass)',290],
-['am','🧪','Ride-A-Pet Potion','Adopt Me!',110],['am','🪽','Fly-A-Pet Potion','Adopt Me!',190],['am','🦄','Neon Unicorn (FR)','Adopt Me!',340],['am','🐢','Turtle (FR)','Adopt Me!',420],['am','🥚','3x Legend Eggs','Adopt Me!',150],
-['mm2','🗡️','Random Godly','Murder Mystery 2',130],['mm2','🌈','Chroma Knife','Murder Mystery 2',270],['mm2','❄️','Icebreaker Set','Murder Mystery 2',360],['mm2','📻','Radio Gamepass','Murder Mystery 2',280],['mm2','💎','Elite Gamepass','Murder Mystery 2',310],
-['ps99','🐱','Huge Happy Computer','Pet Sim 99',240],['ps99','🦖','Huge Hell Rock','Pet Sim 99',260],['ps99','💎','10M Diamonds','Pet Sim 99',120],['ps99','🧲','Super Drops Pass','Pet Sim 99',490],['ps99','🍀','Ultra Lucky Pass','Pet Sim 99',310],
-['bb','⚔️','Limited Sword','Blade Ball',210],['bb','💥','Unique Explosion','Blade Ball',170],['bb','🌀','500 Tokens','Blade Ball',190],['bb','👑','VIP Gamepass','Blade Ball',250],['bb','🎡','10x Wheel Spins','Blade Ball',140],
-['ttd','📺','Upgraded Titan Cinemaman','Toilet TD',230],['ttd','🕰️','Chief Clockman','Toilet TD',460],['ttd','🎥','Hyper UTS','Toilet TD',410],['ttd','💎','5,000 Gems','Toilet TD',160],['ttd','🍀','2x Luck Gamepass','Toilet TD',270]
+['forest','🦌','VIP Pass (99 Ночей)','99 Nights in the Forest',280,'🔥 ХІТ'],['forest','🔦','Night Vision / Flashlight','99 Nights in the Forest',150,''],['forest','🪓','Starter Survival Pack','99 Nights in the Forest',130,'⚡ ТОП'],['forest','❤️','Revive Token (3x)','99 Nights in the Forest',110,''],['forest','🏃','Faster Sprint Pass','99 Nights in the Forest',190,''],
+['robux','👑','Roblox Premium 450','450 Robux/міс',320,'🔥 ХІТ'],['robux','💎','Roblox Premium 1000','1000 Robux/міс',620,''],['robux','🏆','Roblox Premium 2200','2200 Robux/міс',1200,''],['robux','➕','Roblox Plus (Roblox+)','Розширені функції',190,''],['robux','🪙','100 Robux','Швидке поповнення',75,'⚡ ТОП'],['robux','💵','400 Robux','Вигідний пак',280,''],['robux','💰','800 Robux','Максимальний запас',540,''],
+['rivals','🔫','Classic Bundle','Rivals (Подарунок)',220,'🔥 ХІТ'],['rivals','💣','Heavy Duty Bundle','Rivals (Подарунок)',320,''],['rivals','⚡','Energy Bundle','Rivals (Подарунок)',450,'⚡ ТОП'],['rivals','👾','Pixel Bundle','Rivals (Подарунок)',290,''],['rivals','🛸','Exogun Bundle','Rivals (Подарунок)',350,''],
+['brook','👑','VIP Gamepass','Brookhaven RP',480,'🔥 ХІТ'],['brook','🏰','Premium Houses','Brookhaven RP',210,''],['brook','🏎️','Vehicle Pack','Brookhaven RP',240,''],['brook','💨','Vehicle Speed','Brookhaven RP',140,''],['brook','🎵','Music Unlocked','Brookhaven RP',150,''],['brook','🔥','On Demand Fire','Brookhaven RP',95,''],['brook','🎨','Car Customizer','Brookhaven RP',110,''],['brook','🐴','Horse Unlocked','Brookhaven RP',115,''],['brook','🏠','Penthouse & Yacht','Brookhaven RP',260,''],['brook','🎭','Faces Unlocked','Brookhaven RP',85,''],
+['bf','🐆','Leopard Fruit','Blox Fruits (Трейд)',380,''],['bf','🦊','Kitsune Fruit','Blox Fruits (Трейд)',520,'🔥 ХІТ'],['bf','🐉','Dragon Fruit','Blox Fruits (Трейд)',600,''],['bf','✨','2x Mastery Pass','Blox Fruits (Gamepass)',290,''],['bf','💰','2x Money Pass','Blox Fruits (Gamepass)',290,''],
+['am','🧪','Ride-A-Pet Potion','Adopt Me!',110,'⚡ ТОП'],['am','🪽','Fly-A-Pet Potion','Adopt Me!',190,''],['am','🦄','Neon Unicorn (FR)','Adopt Me!',340,'🔥 ХІТ'],['am','🐢','Turtle (FR)','Adopt Me!',420,''],['am','🥚','3x Legend Eggs','Adopt Me!',150,''],
+['mm2','🗡️','Random Godly','Murder Mystery 2',130,'⚡ ТОП'],['mm2','🌈','Chroma Knife','Murder Mystery 2',270,''],['mm2','❄️','Icebreaker Set','Murder Mystery 2',360,''],['mm2','📻','Radio Gamepass','Murder Mystery 2',280,''],['mm2','💎','Elite Gamepass','Murder Mystery 2',310,''],
+['ps99','🐱','Huge Happy Computer','Pet Sim 99',240,''],['ps99','🦖','Huge Hell Rock','Pet Sim 99',260,''],['ps99','💎','10M Diamonds','Pet Sim 99',120,''],['ps99','🧲','Super Drops Pass','Pet Sim 99',490,''],['ps99','🍀','Ultra Lucky Pass','Pet Sim 99',310,''],
+['bb','⚔️','Limited Sword','Blade Ball',210,''],['bb','💥','Unique Explosion','Blade Ball',170,''],['bb','🌀','500 Tokens','Blade Ball',190,''],['bb','👑','VIP Gamepass','Blade Ball',250,''],['bb','🎡','10x Wheel Spins','Blade Ball',140,''],
+['ttd','📺','Upgraded Titan Cinemaman','Toilet TD',230,''],['ttd','🕰️','Chief Clockman','Toilet TD',460,''],['ttd','🎥','Hyper UTS','Toilet TD',410,''],['ttd','💎','5,000 Gems','Toilet TD',160,''],['ttd','🍀','2x Luck Gamepass','Toilet TD',270,'']
 ];
 const URL="https://"+"borovyk-shop"+".onrender.com";let sel=null,cur='all',busy=0;
 window.onload=()=>{if(window.Telegram&&window.Telegram.WebApp)window.Telegram.WebApp.expand();draw()};
+function openTg(user){const link="https://"+"t.me/"+user;if(window.Telegram&&window.Telegram.WebApp)window.Telegram.WebApp.openTelegramLink(link)}
 function draw(){
 const g=document.getElementById('g'),q=document.getElementById('q').value.toLowerCase().trim();g.innerHTML='';
 P.filter(x=>(cur==='all'||x[0]===cur)&&(x[2].toLowerCase().includes(q)||x[3].toLowerCase().includes(q))).forEach(x=>{
 const c=document.createElement('div');c.className='card';
-c.innerHTML='<div class="ico">'+x[1]+'</div><div class="name">'+x[2]+'</div><div class="info">'+x[3]+'</div>';
+let bg=x[5]?'<div class="badge'+(x[5].includes('ТОП')?' top':'')+'">'+x[5]+'</div>':'';
+c.innerHTML=bg+'<div class="ico">'+x[1]+'</div><div class="name">'+x[2]+'</div><div class="info">'+x[3]+'</div>';
 const b=document.createElement('div');b.className='btn';b.innerText='Купити за '+x[4]+' ⭐';b.onclick=()=>oo(x[2],x[4]);
 c.appendChild(b);g.appendChild(c)});
 }
