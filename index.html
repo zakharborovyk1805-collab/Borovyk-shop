@@ -7,7 +7,6 @@
 <script>
 var u="https://"+"telegram.org"+"/js/telegram-web-app.js";document.write('<scr'+'ipt src="'+u+'"></scr'+'ipt>');
 </script>
-<script src="products.js"></script>
 <style>
 body{font-family:sans-serif;background:#121215;color:#fff;margin:0;padding:16px}
 .head{text-align:center;margin-bottom:12px}.head h1{margin:0;font-size:23px}.head p{color:#a1a1aa;font-size:13px;margin:4px 0 10px}
@@ -49,9 +48,10 @@ body{font-family:sans-serif;background:#121215;color:#fff;margin:0;padding:16px}
 <div class="grid" id="g"></div>
 <div class="modal" id="m"><div class="mbox"><h3 id="mt" style="margin:0 0 6px"></h3><p id="mp" style="color:#a1a1aa;font-size:13px;margin:0"></p><input type="text" id="nk" class="inp" placeholder="Ваш точний нік у Roblox"><div class="hint">⚠️ Перевірте нік без помилок перед оплатою</div><div class="mbtns"><div class="bc" onclick="cm()">Скасувати</div><div class="bp" id="cb" onclick="pay()">Оплатити ⭐</div></div></div></div>
 <div class="modal" id="im"><div class="mbox"><h3 id="imt" style="margin:0 0 10px"></h3><p id="imp" style="color:#d4d4d8;font-size:13px;line-height:1.5;margin:0 0 16px"></p><div class="bp" onclick="document.getElementById('im').style.display='none'">Зрозуміло</div></div></div>
+<script src="products.js"></script>
 <script>
 const URL="https://"+"borovyk-shop"+".onrender.com";let sel=null,cur='all',busy=0;
-window.onload=()=>{if(window.Telegram&&window.Telegram.WebApp)window.Telegram.WebApp.expand();draw()};
+window.onload=()=>{if(window.Telegram&&window.Telegram.WebApp)window.Telegram.WebApp.expand();if(typeof P!=='undefined')draw();else document.getElementById('g').innerHTML='<p style="grid-column:1/-1;text-align:center;color:#ef4444">Файл products.js ще завантажується або має помилку в назві</p>'};
 function infoModal(){document.getElementById('imt').innerText='🛡️ Гарантії Borovyk Shop';document.getElementById('imp').innerText='• Офіційна оплата через Telegram Stars ⭐\n• Замовлення одразу надходить адміну з вашим ніком\n• Видача подарунком або трейдом у грі протягом 5–15 хв';document.getElementById('im').style.display='flex'}
 function helpModal(){document.getElementById('imt').innerText='💬 Підтримка покупців';document.getElementById('imp').innerText='Маєте запитання щодо товару або вже оплатили замовлення? Закрийте вікно магазину (хрестик зліва зверху) і напишіть ваше повідомлення прямо в чат цього бота — адмін відповість найближчим часом!';document.getElementById('im').style.display='flex'}
 function draw(){
