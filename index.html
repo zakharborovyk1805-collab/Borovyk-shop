@@ -4,7 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Borovyk Shop</title>
-<script src="https://telegram.org"></script>
+<script>
+document.write('<scr'+'ipt src="https://telegram.org"></scr'+'ipt>');
+</script>
 <style>
 body{font-family:sans-serif;background:#18181b;color:#fff;margin:0;padding:16px}
 .head{text-align:center;margin-bottom:18px}
@@ -16,6 +18,7 @@ body{font-family:sans-serif;background:#18181b;color:#fff;margin:0;padding:16px}
 .name{font-weight:700;font-size:15px}
 .info{font-size:12px;color:#a1a1aa;margin:4px 0 12px}
 .btn{background:#3b82f6;color:#fff;border:none;border-radius:10px;padding:10px;font-weight:700;font-size:13px;margin-top:auto}
+.btn:active{opacity:0.7}
 </style>
 </head>
 <body>
@@ -24,17 +27,25 @@ body{font-family:sans-serif;background:#18181b;color:#fff;margin:0;padding:16px}
 <p>Товари Roblox за вигідними цінами в ⭐</p>
 </div>
 <div class="grid">
-<div class="card"><div class="ico">🪙</div><div class="name">100 Robux</div><div class="info">Швидке поповнення</div><button class="btn" onclick="buy('100 Robux',75)">Купити за 75 ⭐</button></div>
-<div class="card"><div class="ico">💰</div><div class="name">400 Robux</div><div class="info">Вигідний пак</div><button class="btn" onclick="buy('400 Robux',280)">Купити за 280 ⭐</button></div>
-<div class="card"><div class="ico">🐉</div><div class="name">Рідкісний Пет</div><div class="info">Трейд у грі</div><button class="btn" onclick="buy('Рідкісний Пет',150)">Купити за 150 ⭐</button></div>
-<div class="card"><div class="ico">🎟️</div><div class="name">Gamepass</div><div class="info">Будь-який режим</div><button class="btn" onclick="buy('Gamepass',200)">Купити за 200 ⭐</button></div>
+<div class="card"><div class="ico">🪙</div><div class="name">100 Robux</div><div class="info">Швидке поповнення</div><button class="btn" onclick="buy(this,'100 Robux',75)">Купити за 75 ⭐</button></div>
+<div class="card"><div class="ico">💰</div><div class="name">400 Robux</div><div class="info">Вигідний пак</div><button class="btn" onclick="buy(this,'400 Robux',280)">Купити за 280 ⭐</button></div>
+<div class="card"><div class="ico">🐉</div><div class="name">Рідкісний Пет</div><div class="info">Трейд у грі</div><button class="btn" onclick="buy(this,'Рідкісний Пет',150)">Купити за 150 ⭐</button></div>
+<div class="card"><div class="ico">🎟️</div><div class="name">Gamepass</div><div class="info">Будь-який режим</div><button class="btn" onclick="buy(this,'Gamepass',200)">Купити за 200 ⭐</button></div>
 </div>
 <script>
-const tg = window.Telegram.WebApp;
-tg.expand();
-const SERVER_URL = "https://borovyk-shop.onrender.com";
+const SERVER_URL = "https://onrender.com";
 
-async function buy(title, price) {
+window.onload = function() {
+  if (window.Telegram && window.Telegram.WebApp) {
+    window.Telegram.WebApp.expand();
+  }
+};
+
+async function buy(btn, title, price) {
+  const oldText = btn.innerText;
+  btn.innerText = "Зачекайте...";
+  btn.disabled = true;
+
   try {
     const res = await fetch(SERVER_URL + "/create-invoice", {
       method: "POST",
@@ -42,15 +53,20 @@ async function buy(title, price) {
       body: JSON.stringify({ title, price })
     });
     const data = await res.json();
-    if (data.url) {
-      tg.openInvoice(data.url, function(status) {
+    if (data.url && window.Telegram && window.Telegram.WebApp) {
+      window.Telegram.WebApp.openInvoice(data.url, function(status) {
         if (status === "paid") {
-          tg.showAlert("✅ Оплата пройшла успішно! Закрийте магазин і напишіть боту ваш нік у Roblox.");
+          window.Telegram.WebApp.showAlert("✅ Оплата пройшла успішно! Закрийте магазин і напишіть боту ваш нік у Roblox.");
         }
       });
+    } else {
+      alert("Не вдалося створити рахунок. Перевірте BOT_TOKEN на Render.");
     }
   } catch (e) {
-    tg.showAlert("Сервер прокидається, зачекайте 20 секунд і натисніть ще раз.");
+    alert("Сервер прокидається (це займає ~30 сек на безкоштовному тарифі). Натисніть ще раз!");
+  } finally {
+    btn.innerText = oldText;
+    btn.disabled = false;
   }
 }
 </script>
