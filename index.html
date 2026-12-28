@@ -1,84 +1,107 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Borovyk Shop</title>
-<script>
-var u="https://"+"telegram.org"+"/js/telegram-web-app.js";document.write('<scr'+'ipt src="'+u+'"></scr'+'ipt>');
-</script>
-<style>
-body{font-family:sans-serif;background:radial-gradient(circle at top,#261c14 0%,#12110f 55%);color:#fef3c7;margin:0;padding:16px 16px 85px;min-height:100vh;overflow-x:hidden}
-.spores{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#f59e0b 1px,transparent 1px),radial-gradient(#fde68a 1px,transparent 1px);background-size:70px 70px;background-position:0 0,35px 35px;opacity:0.12;animation:float 18s linear infinite}
-@keyframes float{from{transform:translateY(0)}to{transform:translateY(-70px)}}
-.head{position:relative;text-align:center;margin-bottom:10px;background:linear-gradient(180deg,rgba(217,119,6,0.16),rgba(28,25,23,0.4));border:1px solid #443627;border-radius:20px;padding:14px 12px}
-.vibe{display:inline-block;background:#451a03;color:#fbbf24;border:1px solid #92400e;font-size:10px;font-weight:800;padding:3px 10px;border-radius:20px;letter-spacing:0.5px;margin-bottom:6px;text-transform:uppercase}
-.head h1{margin:0;font-size:24px;color:#fffbeb;text-shadow:0 2px 12px rgba(245,158,11,0.45)}
-.head p{color:#d6d3d1;font-size:12px;margin:4px 0 10px}
-.links{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
-.lbtn{background:#292524;color:#fde68a;border:1px solid #574432;border-radius:10px;padding:7px 11px;font-size:11px;font-weight:700;cursor:pointer}
-.tipbox{background:linear-gradient(90deg,#292018,#1f1914);border:1px dashed #b45309;border-radius:12px;padding:9px 12px;font-size:12px;color:#fde68a;margin-bottom:12px;text-align:center;cursor:pointer}
-.bar{display:flex;gap:8px;margin-bottom:12px}
-.search{flex:1;box-sizing:border-box;padding:11px 14px;border-radius:12px;border:1px solid #443627;background:#1c1917;color:#fffbeb;font-size:14px;outline:none}
-.sbtn{background:#1c1917;color:#fde68a;border:1px solid #443627;border-radius:12px;padding:0 12px;font-size:12px;font-weight:600;white-space:nowrap}
-.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:16px;padding-bottom:6px}
-.tab{background:#1c1917;color:#a8a29e;border:1px solid #362c22;border-radius:20px;padding:8px 14px;font-size:13px;font-weight:600;white-space:nowrap}
-.tab.active{background:linear-gradient(90deg,#d97706,#b45309);color:#fffbeb;border-color:#f59e0b;box-shadow:0 4px 12px rgba(217,119,6,0.35)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{position:relative;background:linear-gradient(180deg,#26211d 0%,#191613 100%);border:1px solid #3d3126;border-radius:16px;padding:14px 12px 12px;text-align:center;display:flex;flex-direction:column;box-shadow:0 4px 14px rgba(0,0,0,0.35)}
-.fav{position:absolute;top:8px;left:8px;font-size:16px;cursor:pointer;z-index:2;opacity:0.9}
-.badge{position:absolute;top:8px;right:8px;background:linear-gradient(90deg,#dc2626,#991b1b);color:#fff;font-size:10px;font-weight:800;padding:3px 7px;border-radius:8px;z-index:2}
-.badge.top{background:linear-gradient(90deg,#f59e0b,#d97706);color:#1c1917}
-.ico{margin:4px auto 8px;width:64px;height:64px;border-radius:18px;font-size:34px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,0.45);border:1px solid rgba(255,255,255,0.12)}
-.ico img{width:64px;height:64px;object-fit:cover;border-radius:18px}
-.name{font-weight:700;font-size:14px;color:#fffbeb}.info{font-size:12px;color:#a8a29e;margin:4px 0 12px}
-.abtns{display:flex;gap:6px;margin-top:auto}
-.btn{flex:1;background:linear-gradient(90deg,#d97706,#b45309);color:#fffbeb;border-radius:10px;padding:9px 6px;font-weight:700;font-size:12px;box-shadow:0 4px 12px rgba(180,83,9,0.3)}
-.cadd{background:#292524;border:1px solid #574432;color:#fde68a;border-radius:10px;padding:9px 10px;font-weight:700;font-size:13px}
-.cartbar{display:none;position:fixed;bottom:14px;left:16px;right:16px;background:linear-gradient(90deg,#15803d,#166534);border:1px solid #22c55e;color:#fff;padding:14px 16px;border-radius:14px;font-weight:700;font-size:14px;justify-content:space-between;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,0.7);z-index:9}
-.modal{display:none;position:fixed;inset:0;background:rgba(12,10,9,0.88);align-items:center;justify-content:center;padding:16px;z-index:10}
-.mbox{background:#231f1c;border:1px solid #574432;border-radius:18px;padding:20px;width:100%;max-width:340px;text-align:center}
-.clist{max-height:130px;overflow-y:auto;text-align:left;background:#141210;border-radius:10px;padding:8px 10px;margin:8px 0;font-size:12px}
-.citem{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #292524}
-.inp{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #574432;background:#141210;color:#fffbeb;font-size:15px;margin:8px 0 0;outline:none}
-.hint{font-size:11px;color:#d6d3d1;margin:8px 0 14px}
-.mbtns{display:flex;gap:8px}.bc{background:#292524;color:#d6d3d1;border-radius:10px;padding:11px;font-weight:600;flex:1}.bp{background:linear-gradient(90deg,#d97706,#b45309);color:#fffbeb;border-radius:10px;padding:11px;font-weight:700;flex:2}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Borovyk Shop</title>
+  <script src="https://telegram.org"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body { background: #14110f; color: #fff; font-family: sans-serif; padding: 12px 12px 80px; }
+    .hero { background: linear-gradient(180deg, #4b2d12, #241911); border: 1px solid #59381a; border-radius: 18px; padding: 16px 12px; text-align: center; margin-bottom: 10px; }
+    .badge { display: inline-block; background: rgba(0,0,0,0.35); color: #ffd28a; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 20px; margin-bottom: 6px; }
+    .hero h1 { font-size: 24px; margin-bottom: 4px; }
+    .hero p { font-size: 12.5px; color: #d9cfc7; margin-bottom: 12px; }
+    .hero-btns { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; }
+    .h-btn { background: #2c231d; border: 1px solid #4a3b31; color: #fff; font-size: 12px; font-weight: 600; padding: 7px 11px; border-radius: 10px; cursor: pointer; }
+    .advice-box { background: #231b15; border: 1px dashed #8a561e; border-radius: 14px; padding: 12px; text-align: center; font-size: 13px; color: #f5dcb8; margin-bottom: 10px; cursor: pointer; line-height: 1.4; }
+    .search-row { display: flex; gap: 8px; margin-bottom: 10px; }
+    .search-in { flex: 1; background: #1e1916; border: 1px solid #382d24; border-radius: 12px; padding: 10px 12px; color: #fff; font-size: 14px; outline: none; }
+    .sort-btn { background: #1e1916; border: 1px solid #382d24; color: #fff; border-radius: 12px; padding: 0 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .cats { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 12px; scrollbar-width: none; }
+    .cat { background: #221c18; border: 1px solid #382d24; color: #e0d7d1; padding: 7px 13px; border-radius: 20px; font-size: 12.5px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+    .cat.active { background: #f38b1c; border-color: #f38b1c; color: #fff; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .card { background: #221c18; border: 1px solid #382d24; border-radius: 16px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .fav { background: none; border: none; font-size: 17px; cursor: pointer; filter: grayscale(1); opacity: 0.6; }
+    .fav.on { filter: none; opacity: 1; }
+    .tag { font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 6px; color: #fff; }
+    .hit { background: #d93829; }
+    .top { background: #e08b19; }
+    .icon { width: 64px; height: 64px; margin: 0 auto 8px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 32px; }
+    .title { font-size: 13.5px; font-weight: 700; text-align: center; margin-bottom: 4px; }
+    .desc { font-size: 11px; color: #a69b93; text-align: center; margin-bottom: 10px; }
+    .actions { display: flex; gap: 6px; }
+    .buy { flex: 1; background: #f38b1c; border: none; border-radius: 10px; color: #fff; font-weight: 800; font-size: 13px; padding: 8px 4px; cursor: pointer; }
+    .add { background: #332a24; border: 1px solid #4a3d35; border-radius: 10px; color: #fff; padding: 0 10px; font-size: 14px; cursor: pointer; }
+    .float-cart { position: fixed; bottom: 12px; left: 12px; right: 12px; background: #f38b1c; color: #fff; border: none; border-radius: 14px; padding: 13px 16px; font-size: 15px; font-weight: 800; display: none; justify-content: space-between; z-index: 100; cursor: pointer; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 9999; align-items: center; justify-content: center; padding: 16px; }
+    .m-box { background: #231b15; border: 1px solid #f38b1c; border-radius: 16px; padding: 18px; max-width: 350px; width: 100%; text-align: center; }
+    .m-box h3 { color: #ff9d2e; margin-bottom: 10px; font-size: 17px; }
+    .m-box p { font-size: 13px; line-height: 1.5; color: #e0d7d1; margin-bottom: 14px; text-align: left; }
+    .m-btn { background: #f38b1c; color: #fff; border: none; padding: 10px; border-radius: 10px; font-weight: 700; font-size: 14px; width: 100%; cursor: pointer; }
+  </style>
 </head>
 <body>
-<div class="spores"></div>
-<div class="head">
-  <div class="vibe">🌲 Лісовий маркет Roblox</div>
-  <h1>🍄 Borovyk Shop</h1>
-  <p>Свіжі бандли, Robux та пропуски за Telegram Stars ⭐</p>
-  <div class="links">
-    <div class="lbtn" id="rankBtn" onclick="rankModal()">🌱 Новачок лісу</div>
-    <div class="lbtn" onclick="infoModal()">🛡️ Гарантії</div>
-    <div class="lbtn" onclick="helpModal()">💬 Підтримка</div>
+  <div class="hero">
+    <div class="badge">🌲 ЛІСОВИЙ МАРКЕТ ROBLOX</div>
+    <h1>🍄 Borovyk Shop</h1>
+    <p>Свіжі бандли, Robux та пропуски за Telegram Stars ⭐</p>
+    <div class="hero-btns">
+      <button class="h-btn" onclick="openM('m-newbie')">🌱 Новачок лісу</button>
+      <button class="h-btn" onclick="openM('m-guar')">🛡️ Гарантії</button>
+      <button class="h-btn" onclick="goSupport()">💬 Підтримка</button>
+    </div>
   </div>
-</div>
-<div class="tipbox" id="tipText" onclick="nextTip()">💡 Натисни, щоб отримати пораду від Боровика!</div>
-<div class="bar"><input type="text" id="q" class="search" placeholder="🔍 Знайти у лісі товарів..." oninput="draw()"><div class="sbtn" id="sb" onclick="toggleSort()">↕️ Ціна</div></div>
-<div class="tabs">
-<div class="tab active" onclick="cat('all',this)">🍄 Усі</div>
-<div class="tab" onclick="cat('fav',this)">❤️ Обране</div>
-<div class="tab" onclick="cat('hits',this)">🔥 Хіти</div>
-<div class="tab" onclick="cat('forest',this)">🌲 99 Ночей у лісі</div>
-<div class="tab" onclick="cat('robux',this)">Robux & Premium</div>
-<div class="tab" onclick="cat('rivals',this)">Rivals & Killstreak</div>
-<div class="tab" onclick="cat('brook',this)">Brookhaven RP</div>
-<div class="tab" onclick="cat('bf',this)">Blox Fruits</div>
-<div class="tab" onclick="cat('am',this)">Adopt Me!</div>
-<div class="tab" onclick="cat('mm2',this)">Murder Mystery 2</div>
-<div class="tab" onclick="cat('ps99',this)">Pet Sim 99</div>
-<div class="tab" onclick="cat('bb',this)">Blade Ball</div>
-<div class="tab" onclick="cat('ttd',this)">Toilet TD</div>
-</div>
-<div class="grid" id="g"></div>
-<div class="cartbar" id="cbar" onclick="openCart()"><span id="ccnt">🛒 Кошик (0)</span><span id="csum">0 ⭐ →</span></div>
-<div class="modal" id="m"><div class="mbox"><h3 id="mt" style="margin:0 0 6px;color:#fbbf24"></h3><p id="mp" style="color:#d6d3d1;font-size:13px;margin:0"></p><div class="clist" id="cl"></div><input type="text" id="nk" class="inp" placeholder="Ваш точний нік у Roblox"><input type="text" id="pr" class="inp" placeholder="Промокод (напр. START або KING25)" oninput="updPrice()"><div class="hint" id="ph">⚠️ Перевірте нік без помилок перед оплатою</div><div class="mbtns"><div class="bc" onclick="cm()">Закрити</div><div class="bp" id="cb" onclick="pay()">Оплатити ⭐</div></div></div></div>
-<div class="modal" id="im"><div class="mbox"><h3 id="imt" style="margin:0 0 10px;color:#fbbf24"></h3><p id="imp" style="color:#e7e5e4;font-size:13px;line-height:1.5;margin:0 0 16px;white-space:pre-line"></p><div class="bp" onclick="document.getElementById('im').style.display='none'">Зрозуміло</div></div></div>
-<script src="products.js"></script>
-<script src="app.js"></script>
+
+  <div class="advice-box" onclick="nextAdvice()">
+    💡 <span id="adv-txt">Натисни, щоб отримати пораду від Боровика!</span>
+  </div>
+
+  <div class="search-row">
+    <input type="text" id="q" class="search-in" placeholder="🔍 Знайти у лісі товарів..." oninput="draw()" />
+    <button class="sort-btn" onclick="flipSort()">↕️ Ціна</button>
+  </div>
+
+  <div class="cats">
+    <button class="cat active" onclick="setCat('all', this)">🍄 Усі</button>
+    <button class="cat" onclick="setCat('fav', this)">❤️ Обране</button>
+    <button class="cat" onclick="setCat('hit', this)">🔥 Хіти</button>
+    <button class="cat" onclick="setCat('99n', this)">🌲 99 Ночей у лісі</button>
+  </div>
+
+  <div id="grid" class="grid"></div>
+
+  <button id="f-cart" class="float-cart" onclick="showCart()">
+    <span>🛒 Кошик (<span id="c-cnt">0</span>)</span>
+    <span id="c-sum">0 ⭐</span>
+  </button>
+
+  <div id="m-newbie" class="modal" onclick="if(event.target===this)closeM('m-newbie')">
+    <div class="m-box">
+      <h3>🌱 Пам'ятка новачка лісу</h3>
+      <p>1. Обирай потрібний товар у каталозі.<br><br>2. Оплачуй через <b>Telegram Stars ⭐</b>.<br><br>3. Вкажи точний нікнейм у Roblox.<br><br>4. Отримай товар у грі за лічені хвилини!</p>
+      <button class="m-btn" onclick="closeM('m-newbie')">Зрозуміло!</button>
+    </div>
+  </div>
+
+  <div id="m-guar" class="modal" onclick="if(event.target===this)closeM('m-guar')">
+    <div class="m-box">
+      <h3>🛡️ Гарантії Borovyk Shop</h3>
+      <p>• Офіційна передача (Gift / Gamepass).<br><br>• Безпечно для акаунту Roblox.<br><br>• Швидка допомога від підтримки.</p>
+      <button class="m-btn" onclick="closeM('m-guar')">Чудово!</button>
+    </div>
+  </div>
+
+  <div id="m-cart" class="modal" onclick="if(event.target===this)closeM('m-cart')">
+    <div class="m-box">
+      <h3>🛒 Ваше замовлення</h3>
+      <p id="c-list"></p>
+      <button class="m-btn" onclick="pay()">Оплатити замовлення ⭐</button>
+    </div>
+  </div>
+
+  <script src="app.js?v=1"></script>
 </body>
 </html>
