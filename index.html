@@ -11,12 +11,13 @@ var u="https://"+"telegram.org"+"/js/telegram-web-app.js";document.write('<scr'+
 body{font-family:sans-serif;background:radial-gradient(circle at top,#261c14 0%,#12110f 55%);color:#fef3c7;margin:0;padding:16px 16px 85px;min-height:100vh;overflow-x:hidden}
 .spores{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#f59e0b 1px,transparent 1px),radial-gradient(#fde68a 1px,transparent 1px);background-size:70px 70px;background-position:0 0,35px 35px;opacity:0.12;animation:float 18s linear infinite}
 @keyframes float{from{transform:translateY(0)}to{transform:translateY(-70px)}}
-.head{position:relative;text-align:center;margin-bottom:14px;background:linear-gradient(180deg,rgba(217,119,6,0.16),rgba(28,25,23,0.4));border:1px solid #443627;border-radius:20px;padding:14px 12px}
+.head{position:relative;text-align:center;margin-bottom:10px;background:linear-gradient(180deg,rgba(217,119,6,0.16),rgba(28,25,23,0.4));border:1px solid #443627;border-radius:20px;padding:14px 12px}
 .vibe{display:inline-block;background:#451a03;color:#fbbf24;border:1px solid #92400e;font-size:10px;font-weight:800;padding:3px 10px;border-radius:20px;letter-spacing:0.5px;margin-bottom:6px;text-transform:uppercase}
 .head h1{margin:0;font-size:24px;color:#fffbeb;text-shadow:0 2px 12px rgba(245,158,11,0.45)}
 .head p{color:#d6d3d1;font-size:12px;margin:4px 0 10px}
-.links{display:flex;justify-content:center;gap:8px}
-.lbtn{background:#292524;color:#fde68a;border:1px solid #574432;border-radius:10px;padding:7px 14px;font-size:12px;font-weight:600;cursor:pointer}
+.links{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.lbtn{background:#292524;color:#fde68a;border:1px solid #574432;border-radius:10px;padding:7px 11px;font-size:11px;font-weight:700;cursor:pointer}
+.tipbox{background:linear-gradient(90deg,#292018,#1f1914);border:1px dashed #b45309;border-radius:12px;padding:9px 12px;font-size:12px;color:#fde68a;margin-bottom:12px;text-align:center;cursor:pointer}
 .bar{display:flex;gap:8px;margin-bottom:12px}
 .search{flex:1;box-sizing:border-box;padding:11px 14px;border-radius:12px;border:1px solid #443627;background:#1c1917;color:#fffbeb;font-size:14px;outline:none}
 .sbtn{background:#1c1917;color:#fde68a;border:1px solid #443627;border-radius:12px;padding:0 12px;font-size:12px;font-weight:600;white-space:nowrap}
@@ -50,8 +51,13 @@ body{font-family:sans-serif;background:radial-gradient(circle at top,#261c14 0%,
   <div class="vibe">🌲 Лісовий маркет Roblox</div>
   <h1>🍄 Borovyk Shop</h1>
   <p>Свіжі бандли, Robux та пропуски за Telegram Stars ⭐</p>
-  <div class="links"><div class="lbtn" onclick="infoModal()">🛡️ Гарантії</div><div class="lbtn" onclick="helpModal()">💬 Підтримка</div></div>
+  <div class="links">
+    <div class="lbtn" id="rankBtn" onclick="rankModal()">🌱 Новачок лісу</div>
+    <div class="lbtn" onclick="infoModal()">🛡️ Гарантії</div>
+    <div class="lbtn" onclick="helpModal()">💬 Підтримка</div>
+  </div>
 </div>
+<div class="tipbox" id="tipText" onclick="nextTip()">💡 Натисни, щоб отримати пораду від Боровика!</div>
 <div class="bar"><input type="text" id="q" class="search" placeholder="🔍 Знайти у лісі товарів..." oninput="draw()"><div class="sbtn" id="sb" onclick="toggleSort()">↕️ Ціна</div></div>
 <div class="tabs">
 <div class="tab active" onclick="cat('all',this)">🍄 Усі</div>
@@ -70,7 +76,7 @@ body{font-family:sans-serif;background:radial-gradient(circle at top,#261c14 0%,
 </div>
 <div class="grid" id="g"></div>
 <div class="cartbar" id="cbar" onclick="openCart()"><span id="ccnt">🛒 Кошик (0)</span><span id="csum">0 ⭐ →</span></div>
-<div class="modal" id="m"><div class="mbox"><h3 id="mt" style="margin:0 0 6px;color:#fbbf24"></h3><p id="mp" style="color:#d6d3d1;font-size:13px;margin:0"></p><div class="clist" id="cl"></div><input type="text" id="nk" class="inp" placeholder="Ваш точний нік у Roblox"><input type="text" id="pr" class="inp" placeholder="Промокод (напр. START або BOROVYK)" oninput="updPrice()"><div class="hint" id="ph">⚠️ Перевірте нік без помилок перед оплатою</div><div class="mbtns"><div class="bc" onclick="cm()">Закрити</div><div class="bp" id="cb" onclick="pay()">Оплатити ⭐</div></div></div></div>
+<div class="modal" id="m"><div class="mbox"><h3 id="mt" style="margin:0 0 6px;color:#fbbf24"></h3><p id="mp" style="color:#d6d3d1;font-size:13px;margin:0"></p><div class="clist" id="cl"></div><input type="text" id="nk" class="inp" placeholder="Ваш точний нік у Roblox"><input type="text" id="pr" class="inp" placeholder="Промокод (напр. START або KING25)" oninput="updPrice()"><div class="hint" id="ph">⚠️ Перевірте нік без помилок перед оплатою</div><div class="mbtns"><div class="bc" onclick="cm()">Закрити</div><div class="bp" id="cb" onclick="pay()">Оплатити ⭐</div></div></div></div>
 <div class="modal" id="im"><div class="mbox"><h3 id="imt" style="margin:0 0 10px;color:#fbbf24"></h3><p id="imp" style="color:#e7e5e4;font-size:13px;line-height:1.5;margin:0 0 16px;white-space:pre-line"></p><div class="bp" onclick="document.getElementById('im').style.display='none'">Зрозуміло</div></div></div>
 <script src="products.js"></script>
 <script src="app.js"></script>
