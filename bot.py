@@ -20,7 +20,7 @@ dp = Dispatcher()
 users = set()
 referrals = {}
 last_spin = {}
-PROMOS = {"START": 10, "BOROVYK": 15, "LUCKY5": 5, "BONUS10": 10, "MEGA15": 15, "SUPER20": 20}
+PROMOS = {"START": 10, "BOROVYK": 15, "LUCKY5": 5, "BONUS10": 10, "MEGA15": 15, "SUPER20": 20, "KING25": 25}
 
 def main_kb():
     return ReplyKeyboardMarkup(
@@ -79,15 +79,10 @@ async def daily_spin(message: Message):
         return
 
     last_spin[uid] = now
-    dice_msg = await message.answer_dice(emoji="🎰")
+    await message.answer_dice(emoji="🎰")
     await asyncio.sleep(2.5)
 
-    prizes = [
-        ("LUCKY5", "5%"),
-        ("BONUS10", "10%"),
-        ("MEGA15", "15%"),
-        ("SUPER20", "20%")
-    ]
+    prizes = [("LUCKY5", "5%"), ("BONUS10", "10%"), ("MEGA15", "15%"), ("SUPER20", "20%")]
     code, pct = random.choice(prizes)
     await message.answer(
         f"🎉 Вітаємо! Ви виграли промокод на знижку **{pct}**!\n\n"
@@ -100,7 +95,7 @@ async def daily_spin(message: Message):
 async def ref_info(message: Message):
     users.add(message.from_user.id)
     me = await bot.get_me()
-    ref_link = f"https://" + f"t.me/{me.username}?start={message.from_user.id}"
+    ref_link = "https://" + f"t.me/{me.username}?start={message.from_user.id}"
     await message.answer(
         f"🎁 Реферальна програма Borovyk Shop\n\n"
         f"Надішліть це посилання друзям:\n`{ref_link}`\n\n"
@@ -113,8 +108,9 @@ async def promo_info(message: Message):
     await message.answer(
         "🎟️ Базові промокоди на знижку:\n\n"
         "• `START` — знижка 10% на будь-який товар\n"
-        "• `BOROVYK` — знижка 15% для підписників\n\n"
-        "Ще більші знижки (до 20%) можна виграти щодня у розділі **🎰 Щоденний бонус**!",
+        "• `BOROVYK` — знижка 15% для підписників\n"
+        "• `KING25` — знижка 25% для рангу Королівський Боровик 👑\n\n"
+        "Ще знижки можна виграти щодня у розділі **🎰 Щоденний бонус**!",
         parse_mode="Markdown"
     )
 
