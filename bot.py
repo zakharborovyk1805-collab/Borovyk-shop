@@ -1,4 +1,6 @@
 import os
+import time
+import random
 import asyncio
 from aiohttp import web
 from aiogram import Bot, Dispatcher, F
@@ -6,7 +8,7 @@ from aiogram.types import (
     LabeledPrice, PreCheckoutQuery, Message,
     ReplyKeyboardMarkup, KeyboardButton, WebAppInfo
 )
-from aiogram.filters import CommandStart, CommandObject
+from aiogram.filters import CommandStart, Command, CommandObject
 
 TOKEN = os.environ.get("BOT_TOKEN")
 ADMIN_ID = os.environ.get("ADMIN_ID")
@@ -15,15 +17,17 @@ SHOP_URL = "https://" + "zakharborovyk1805-collab.github.io/Borovyk-shop/"
 bot = Bot(token=TOKEN)
 dp = Dispatcher()
 
+users = set()
 referrals = {}
-PROMOS = {"START": 10, "BOROVYK": 15}
+last_spin = {}
+PROMOS = {"START": 10, "BOROVYK": 15, "LUCKY5": 5, "BONUS10": 10, "MEGA15": 15, "SUPER20": 20}
 
 def main_kb():
     return ReplyKeyboardMarkup(
         keyboard=[
             [KeyboardButton(text="🍄 Відкрити магазин", web_app=WebAppInfo(url=SHOP_URL))],
-            [KeyboardButton(text="🎁 Запросити друга"), KeyboardButton(text="🎟️ Промокоди")],
-            [KeyboardButton(text="💬 Написати адміну")]
+            [KeyboardButton(text="🎰 Щоденний бонус"), KeyboardButton(text="🎁 Запросити друга")],
+            [KeyboardButton(text="🎟️ Промокоди"), KeyboardButton(text="💬 Написати адміну")]
         ],
         resize_keyboard=True
     )
@@ -31,6 +35,7 @@ def main_kb():
 @dp.message(CommandStart())
 async def cmd_start(message: Message, command: CommandObject):
     uid = message.from_user.id
+    users.add(uid)
     args = command.args
     if args and args.isdigit() and int(args) != uid and uid not in referrals:
         referrals[uid] = int(args)
@@ -41,29 +46,75 @@ async def cmd_start(message: Message, command: CommandObject):
 
     await message.answer(
         "🍄 Ласкаво просимо в Borovyk Shop!\n\n"
-        "Тут можна швидко придбати Robux, підписку Premium, бандли Rivals та предмети з топ-ігор за Telegram Stars ⭐.\n\n"
-        "Оберіть потрібний розділ у меню нижче:",
+        "Купуй Robux, Premium, бандли Rivals та предмети з топ-ігор за Telegram Stars ⭐.\n"
+        "Не забудь крутити 🎰 Щоденний бонус у меню нижче!",
         reply_markup=main_kb()
+    )
+
+@dp.message(Command("post"))
+async def admin_broadcast(message: Message, command: CommandObject):
+    if not ADMIN_ID or str(message.from_user.id) != str(ADMIN_ID):
+        return
+    if not command.args:
+        await message.answer("✍️ Напишіть текст після команди, наприклад:\n`/post 🔥 Нові бандли вже в магазині!`", parse_mode="Markdown")
+        return
+    sent = 0
+    for uid in list(users):
+        try:
+            await bot.send_message(uid, command.args)
+            sent += 1
+            await asyncio.sleep(0.05)
+        except Exception:
+            pass
+    await message.answer(f"✅ Розсилку завершено! Отримали: {sent} користувачів.")
+
+@dp.message(F.text == "🎰 Щоденний бонус")
+async def daily_spin(message: Message):
+    uid = message.from_user.id
+    users.add(uid)
+    now = time.time()
+    if uid in last_spin and now - last_spin[uid] < 86400:
+        hours = int((86400 - (now - last_spin[uid])) // 3600) + 1
+        await message.answer(f"⏳ Ви вже крутили рулетку сьогодні!\nПовертайтеся через ~{hours} год.")
+        return
+
+    last_spin[uid] = now
+    dice_msg = await message.answer_dice(emoji="🎰")
+    await asyncio.sleep(2.5)
+
+    prizes = [
+        ("LUCKY5", "5%"),
+        ("BONUS10", "10%"),
+        ("MEGA15", "15%"),
+        ("SUPER20", "20%")
+    ]
+    code, pct = random.choice(prizes)
+    await message.answer(
+        f"🎉 Вітаємо! Ви виграли промокод на знижку **{pct}**!\n\n"
+        f"🎟️ Ваш код: `{code}`\n"
+        f"Введіть його у вікні оплати в магазині!",
+        parse_mode="Markdown"
     )
 
 @dp.message(F.text == "🎁 Запросити друга")
 async def ref_info(message: Message):
+    users.add(message.from_user.id)
     me = await bot.get_me()
-    ref_link = f"https://t.me{me.username}?start={message.from_user.id}"
+    ref_link = f"https://" + f"t.me/{me.username}?start={message.from_user.id}"
     await message.answer(
         f"🎁 Реферальна програма Borovyk Shop\n\n"
         f"Надішліть це посилання друзям:\n`{ref_link}`\n\n"
-        f"Коли ваш друг зробить замовлення в магазині, ми отримаємо сповіщення і нарахуємо вам бонус у грі! 🔥",
+        f"Коли ваш друг зробить покупку, ми отримаємо сповіщення і нарахуємо вам бонус у грі! 🔥",
         parse_mode="Markdown"
     )
 
 @dp.message(F.text == "🎟️ Промокоди")
 async def promo_info(message: Message):
     await message.answer(
-        "🎟️ Активні промокоди на знижку:\n\n"
+        "🎟️ Базові промокоди на знижку:\n\n"
         "• `START` — знижка 10% на будь-який товар\n"
         "• `BOROVYK` — знижка 15% для підписників\n\n"
-        "Введіть промокод у вікні оформлення замовлення прямо в магазині!",
+        "Ще більші знижки (до 20%) можна виграти щодня у розділі **🎰 Щоденний бонус**!",
         parse_mode="Markdown"
     )
 
@@ -109,6 +160,7 @@ async def process_successful_payment(message: Message):
 
 @dp.message(F.text)
 async def forward_to_admin(message: Message):
+    users.add(message.from_user.id)
     if ADMIN_ID and str(message.from_user.id) != str(ADMIN_ID):
         user = message.from_user
         username = f"@{user.username}" if user.username else f"ID: {user.id}"
