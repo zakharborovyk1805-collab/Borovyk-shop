@@ -1,4 +1,9 @@
 const P = [
+  ['rivals','💀','Killstreak Glove (Gamepass)','Slap Battles (Подарунок)',260,'🔥 ХІТ'],
+  ['rivals','🔥','Killstreak Effect (Rivals)','Rivals (Ефект вбивств)',240,'⚡ ТОП'],
+  ['rivals','⚡','250 Kills Streak Boost','Slap Battles (Буст у грі)',180,''],
+  ['rivals','👑','1000 Kills Streak (VIP)','Slap Battles (Допомога)',350,''],
+  ['rivals','🎯','Killstreak Pack (Arsenal)','Arsenal (Набір ефектів)',210,''],
   ['forest','🦌','VIP Pass (99 Ночей)','99 Nights in the Forest',280,'🔥 ХІТ'],
   ['forest','🔦','Night Vision / Flashlight','99 Nights in the Forest',150,''],
   ['forest','🪓','Starter Survival Pack','99 Nights in the Forest',130,'⚡ ТОП'],
