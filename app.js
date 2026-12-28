@@ -1,6 +1,14 @@
 const URL = "https://" + "borovyk-shop" + ".onrender.com";
-const CODES = { START: 10, BOROVYK: 15, LUCKY5: 5, BONUS10: 10, MEGA15: 15, SUPER20: 20 };
+const CODES = { START: 10, BOROVYK: 15, LUCKY5: 5, BONUS10: 10, MEGA15: 15, SUPER20: 20, KING25: 25 };
+const TIPS = [
+  "💡 Порада Боровика: додай кілька товарів у кошик (+🛒) та оплати все одним чеком!",
+  "🎟️ Секрет: введи промокод BOROVYK при оплаті та отримай знижку -15% на будь-що!",
+  "🎰 Не забудь крутити Щоденний бонус у боті — там випадають промокоди до -20%!",
+  "🎁 Спробуй Таємний Бокс Боровика за 99 ⭐ — усередині може бути бандл або Robux!",
+  "👑 Зроби 3 покупки та отримай ранг Королівського Боровика із секретним кодом -25%!"
+];
 const BG = {
+  hits: 'linear-gradient(135deg,#f59e0b,#b45309)',
   robux: 'linear-gradient(135deg,#f59e0b,#92400e)',
   rivals: 'linear-gradient(135deg,#ef4444,#7f1d1d)',
   forest: 'linear-gradient(135deg,#10b981,#064e3b)',
@@ -13,13 +21,39 @@ const BG = {
   ttd: 'linear-gradient(135deg,#6366f1,#312e81)'
 };
 
-let sel = null, cur = 'all', busy = 0, srt = 0, cart = [];
+let sel = null, cur = 'all', busy = 0, srt = 0, cart = [], tipIdx = 0;
 let favs = JSON.parse(localStorage.getItem('bfavs') || '[]');
+let ordersCount = parseInt(localStorage.getItem('borders') || '0');
 
 window.onload = () => {
   if (window.Telegram && window.Telegram.WebApp) window.Telegram.WebApp.expand();
+  updRank();
+  nextTip();
   if (typeof P !== 'undefined') draw();
 };
+
+function nextTip() {
+  const el = document.getElementById('tipText');
+  if (el) { el.innerText = TIPS[tipIdx % TIPS.length]; tipIdx++; }
+}
+
+function getRankInfo() {
+  if (ordersCount >= 3) return { name: '👑 Королівський Боровик', next: 'Максимальний ранг! Твій секретний промокод: KING25 (-25%)' };
+  if (ordersCount >= 1) return { name: '🍄 Грибник', next: 'Покупок: ' + ordersCount + '/3. Ще ' + (3 - ordersCount) + ' до рангу Королівського Боровика (-25%)!' };
+  return { name: '🌱 Новачок лісу', next: 'Покупок: 0/3. Зроби першу покупку, щоб стати Грибником!' };
+}
+
+function updRank() {
+  const rb = document.getElementById('rankBtn');
+  if (rb) rb.innerText = getRankInfo().name;
+}
+
+function rankModal() {
+  const r = getRankInfo();
+  document.getElementById('imt').innerText = '🏆 Твій лісовий статус';
+  document.getElementById('imp').innerText = 'Поточний ранг: ' + r.name + '\n\n' + r.next + '\n\n• 0 покупок — 🌱 Новачок лісу\n• 1–2 покупки — 🍄 Грибник\n• 3+ покупки — 👑 Королівський Боровик (код KING25 на -25%)';
+  document.getElementById('im').style.display = 'flex';
+}
 
 function infoModal() {
   document.getElementById('imt').innerText = '🛡️ Гарантії Borovyk Shop';
@@ -169,8 +203,11 @@ async function pay() {
       cm();
       window.Telegram.WebApp.openInvoice(d.url, s => {
         if (s === 'paid') {
+          ordersCount++;
+          localStorage.setItem('borders', ordersCount);
+          updRank();
           if (sel.isCart) { cart = []; updCart(); }
-          window.Telegram.WebApp.showAlert('✅ Оплачено! Замовлення передано адміну.');
+          window.Telegram.WebApp.showAlert('✅ Оплачено! Твій ранг оновлено: ' + getRankInfo().name);
         }
       });
     } else alert('Помилка рахунку');
