@@ -1,4 +1,5 @@
 const P = [
+  ['hits','🎁','Таємний Бокс Боровика','Випадковий приз (Robux / Бандл / Пет)',99,'🔥 ХІТ'],
   ['rivals','💀','Killstreak Glove (Gamepass)','Slap Battles (Подарунок)',260,'🔥 ХІТ'],
   ['rivals','🔥','Killstreak Effect (Rivals)','Rivals (Ефект вбивств)',240,'⚡ ТОП'],
   ['rivals','⚡','250 Kills Streak Boost','Slap Battles (Буст у грі)',180,''],
